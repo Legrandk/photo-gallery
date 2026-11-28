@@ -1,9 +1,214 @@
 {
   "albums": [
-    { "id": "landscape", "label": "LANDSCAPES" },
-    { "id": "urban", "label": "URBAN" },
-    { "id": "people", "label": "PEOPLE" },
-    { "id": "details", "label": "DETAILS" }
+    {
+      "id": "urban",
+      "label": "URBAN"
+    },
+    {
+      "id": "nebraska",
+      "label": "NEBRASKA"
+    }
   ],
-  "photographs": []
+  "photographs": [
+    {
+      "src": "https://picsum.photos/seed/ah-urban-01/1200/800?grayscale",
+      "alt": "Temporary example 01 for URBAN",
+      "title": "URBAN 01",
+      "location": "Example",
+      "album": "urban",
+      "width": 1200,
+      "height": 800,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-urban-02/800/1200?grayscale",
+      "alt": "Temporary example 02 for URBAN",
+      "title": "URBAN 02",
+      "location": "Example",
+      "album": "urban",
+      "width": 800,
+      "height": 1200,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-urban-03/1200/900?grayscale",
+      "alt": "Temporary example 03 for URBAN",
+      "title": "URBAN 03",
+      "location": "Example",
+      "album": "urban",
+      "width": 1200,
+      "height": 900,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-urban-04/1000/1000?grayscale",
+      "alt": "Temporary example 04 for URBAN",
+      "title": "URBAN 04",
+      "location": "Example",
+      "album": "urban",
+      "width": 1000,
+      "height": 1000,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-urban-05/1200/800?grayscale",
+      "alt": "Temporary example 05 for URBAN",
+      "title": "URBAN 05",
+      "location": "Example",
+      "album": "urban",
+      "width": 1200,
+      "height": 800,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-urban-06/1200/800?grayscale",
+      "alt": "Temporary example 06 for URBAN",
+      "title": "URBAN 06",
+      "location": "Example",
+      "album": "urban",
+      "width": 1200,
+      "height": 800,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-urban-07/800/1200?grayscale",
+      "alt": "Temporary example 07 for URBAN",
+      "title": "URBAN 07",
+      "location": "Example",
+      "album": "urban",
+      "width": 800,
+      "height": 1200,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-urban-08/1200/900?grayscale",
+      "alt": "Temporary example 08 for URBAN",
+      "title": "URBAN 08",
+      "location": "Example",
+      "album": "urban",
+      "width": 1200,
+      "height": 900,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-urban-09/1000/1000?grayscale",
+      "alt": "Temporary example 09 for URBAN",
+      "title": "URBAN 09",
+      "location": "Example",
+      "album": "urban",
+      "width": 1000,
+      "height": 1000,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-urban-10/1200/800?grayscale",
+      "alt": "Temporary example 10 for URBAN",
+      "title": "URBAN 10",
+      "location": "Example",
+      "album": "urban",
+      "width": 1200,
+      "height": 800,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-nebraska-01/1200/800",
+      "alt": "Temporary example 01 for NEBRASKA",
+      "title": "NEBRASKA 01",
+      "location": "Example",
+      "album": "nebraska",
+      "width": 1200,
+      "height": 800,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-nebraska-02/800/1200",
+      "alt": "Temporary example 02 for NEBRASKA",
+      "title": "NEBRASKA 02",
+      "location": "Example",
+      "album": "nebraska",
+      "width": 800,
+      "height": 1200,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-nebraska-03/1200/900",
+      "alt": "Temporary example 03 for NEBRASKA",
+      "title": "NEBRASKA 03",
+      "location": "Example",
+      "album": "nebraska",
+      "width": 1200,
+      "height": 900,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-nebraska-04/1000/1000",
+      "alt": "Temporary example 04 for NEBRASKA",
+      "title": "NEBRASKA 04",
+      "location": "Example",
+      "album": "nebraska",
+      "width": 1000,
+      "height": 1000,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-nebraska-05/1200/800",
+      "alt": "Temporary example 05 for NEBRASKA",
+      "title": "NEBRASKA 05",
+      "location": "Example",
+      "album": "nebraska",
+      "width": 1200,
+      "height": 800,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-nebraska-06/1200/800",
+      "alt": "Temporary example 06 for NEBRASKA",
+      "title": "NEBRASKA 06",
+      "location": "Example",
+      "album": "nebraska",
+      "width": 1200,
+      "height": 800,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-nebraska-07/800/1200",
+      "alt": "Temporary example 07 for NEBRASKA",
+      "title": "NEBRASKA 07",
+      "location": "Example",
+      "album": "nebraska",
+      "width": 800,
+      "height": 1200,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-nebraska-08/1200/900",
+      "alt": "Temporary example 08 for NEBRASKA",
+      "title": "NEBRASKA 08",
+      "location": "Example",
+      "album": "nebraska",
+      "width": 1200,
+      "height": 900,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-nebraska-09/1000/1000",
+      "alt": "Temporary example 09 for NEBRASKA",
+      "title": "NEBRASKA 09",
+      "location": "Example",
+      "album": "nebraska",
+      "width": 1000,
+      "height": 1000,
+      "placeholder": true
+    },
+    {
+      "src": "https://picsum.photos/seed/ah-nebraska-10/1200/800",
+      "alt": "Temporary example 10 for NEBRASKA",
+      "title": "NEBRASKA 10",
+      "location": "Example",
+      "album": "nebraska",
+      "width": 1200,
+      "height": 800,
+      "placeholder": true
+    }
+  ]
 }

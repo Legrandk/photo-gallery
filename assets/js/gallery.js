@@ -18,7 +18,7 @@ async function loadGallery() {
     const data = await response.json();
     photographs = Array.isArray(data.photographs) ? data.photographs : [];
     renderFilters(data.albums || []);
-    renderGallery("all");
+    if (data.albums?.length) renderGallery(data.albums[0].id);
   } catch (error) {
     console.error(error);
     emptyRoot.querySelector("p").textContent = "THE GALLERY COULD NOT BE LOADED";
@@ -27,13 +27,13 @@ async function loadGallery() {
 }
 
 function renderFilters(albums) {
-  for (const album of albums) {
+  for (const [index, album] of albums.entries()) {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "filter-button";
+    button.className = "filter-button" + (index === 0 ? " is-active" : "");
     button.dataset.album = album.id;
     button.textContent = album.label;
-    button.setAttribute("aria-pressed", "false");
+    button.setAttribute("aria-pressed", String(index === 0));
     filtersRoot.append(button);
   }
   filtersRoot.addEventListener("click", (event) => {
@@ -49,7 +49,7 @@ function renderFilters(albums) {
 }
 
 function renderGallery(albumId) {
-  visiblePhotographs = photographs.filter((photo) => albumId === "all" || photo.album === albumId);
+  visiblePhotographs = photographs.filter((photo) => photo.album === albumId);
   galleryRoot.querySelectorAll(".photo-card").forEach((card) => card.remove());
   emptyRoot.hidden = visiblePhotographs.length > 0;
   countRoot.textContent = `${visiblePhotographs.length} PHOTOGRAPH${visiblePhotographs.length === 1 ? "" : "S"}`;
@@ -60,7 +60,8 @@ function renderGallery(albumId) {
     const image = document.createElement("img");
     image.src = photo.src;
     image.alt = photo.alt || photo.title || "Photograph by Alexander Haundia";
-    image.loading = "lazy";
+    image.loading = index === 0 ? "eager" : "lazy";
+    if (photo.album === "urban" && photo.placeholder) image.classList.add("monochrome-example");
     image.decoding = "async";
     const caption = document.createElement("figcaption");
     const title = document.createElement("span");
@@ -92,6 +93,7 @@ function showLightboxPhoto() {
   const photo = visiblePhotographs[activeIndex];
   if (!photo) return;
   lightboxImage.src = photo.src;
+  lightboxImage.classList.toggle("monochrome-example", photo.album === "urban" && Boolean(photo.placeholder));
   lightboxImage.alt = photo.alt || photo.title || "";
   lightboxCaption.textContent = [photo.title, photo.location].filter(Boolean).join(" · ");
 }
@@ -132,3 +134,7 @@ window.addEventListener("scroll", updateNavigation, { passive: true });
 window.addEventListener("resize", updateNavigation);
 updateNavigation();
 loadGallery();
+ document.querySelector("#contact-form").addEventListener("submit", event => {
+  event.preventDefault();
+  document.querySelector("#form-status").textContent = "Message not sent: delivery is not configured. Please contact me on Instagram.";
+});

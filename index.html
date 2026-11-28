@@ -49,7 +49,7 @@
       <section class="portfolio-section" id="portfolio" aria-labelledby="portfolio-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">A SELECTION OF PHOTOGRAPHS</p>
+            <p class="eyebrow">PHOTOGRAPHIC COLLECTIONS</p>
             <h2 id="portfolio-title">Selected <em>work.</em></h2>
           </div>
           <span class="section-index">01 — PORTFOLIO</span>
@@ -57,7 +57,7 @@
 
         <nav class="filters" aria-label="Filter photographs">
           <div class="filter-list" id="album-filters">
-            <button class="filter-button is-active" type="button" data-album="all" aria-pressed="true">ALL WORK</button>
+            
           </div>
           <span class="photo-count" id="photo-count" aria-live="polite">0 PHOTOGRAPHS</span>
         </nav>
@@ -76,7 +76,15 @@
       <div>
         <p class="eyebrow">GET IN TOUCH</p>
         <h2>Let's <em>connect.</em></h2>
-        <p class="contact-note">Contact details and social links will be added here.</p>
+        <p class="contact-note">For enquiries and collaborations.</p>
+        <a class="text-link instagram-link" href="https://instagram.com/alexander_haundia" target="_blank" rel="noopener noreferrer">INSTAGRAM · @alexander_haundia ↗</a>
+        <form class="contact-form" id="contact-form">
+          <label>Name<input name="name" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label class="message-field">Message<textarea name="message" rows="5" required></textarea></label>
+          <button type="submit" class="submit-button">Send message</button>
+          <p id="form-status" role="status">Preview only — message delivery is not configured.</p>
+        </form>
       </div>
       <div class="footer-bottom">
         <span>© <span id="year"></span> ALEXANDER HAUNDIA</span>

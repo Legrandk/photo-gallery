@@ -6,7 +6,7 @@ A minimal, responsive photography portfolio built with plain HTML, CSS and JavaS
 
 - `index.html` — gallery page and lightbox markup
 - `assets/css/style.css` — responsive editorial styling
-- `assets/js/gallery.js` — album filters, Masonry-style columns and lightbox behavior
+- `assets/js/gallery.js` — collection selection, sequential gallery and lightbox behavior
 - `data/gallery.json` — album and photograph catalogue
 - `assets/images/` — add your optimized photographs here
 
@@ -21,13 +21,13 @@ A minimal, responsive photography portfolio built with plain HTML, CSS and JavaS
   "alt": "A short description of the photograph",
   "title": "My photograph",
   "location": "Basque Country",
-  "album": "landscape"
+  "album": "urban"
 }
 ```
 
-Available album IDs: `landscape`, `urban`, `people`, and `details`.
+Available collection IDs: `urban` and `nebraska`.
 
-The gallery uses CSS columns, so each image keeps its natural aspect ratio. Use descriptive filenames and WebP where practical.
+The gallery displays one photograph per row, retaining its natural aspect ratio. Use descriptive filenames and WebP where practical.
 
 ## Run locally
 
@@ -40,3 +40,7 @@ The GitHub Actions workflow in `.github/workflows/pages.yml` deploys the site wh
 In GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The first deployment starts after that setting is saved and a workflow run completes.
 
 Deployment check: workflow runs on pushes to `main`.
+
+## Development preview
+
+The 20 example catalogue entries use external Picsum image URLs, not original works or generated local files. Replace these with local images before publishing. The contact form is a layout preview only; configure a real form delivery endpoint before launch. Instagram is linked directly.
