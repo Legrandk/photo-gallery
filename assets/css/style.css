@@ -47,7 +47,7 @@ h1 span { display: inline-block; padding-left: clamp(22px, 3vw, 54px); }
 .filter-button:hover, .filter-button.is-active { color: var(--ink); border-bottom-color: var(--ink); }
 .photo-count { color: var(--muted); white-space: nowrap; }
 .gallery { columns: 3 260px; column-gap: 18px; padding: 34px 0 90px; min-height: 260px; }
-.photo-card { display: inline-block; width: 100%; margin: 0 0 18px; break-inside: avoid; cursor: zoom-in; }
+.photo-card { display: inline-block; width: 100%; margin: 0 0 18px; break-inside: avoid; cursor: default; }
 .photo-card img { display: block; width: 100%; height: auto; background: transparent; }
 .empty-state { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--muted); }
 .empty-mark { font: 300 30px var(--serif); color: #a45b3e; }
@@ -104,7 +104,7 @@ h1 span { display: inline-block; padding-left: clamp(22px, 3vw, 54px); }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .lightbox :focus-visible { outline-color: white; }
-.photo-card button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.photo-card button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: default; }
 .about-hero { grid-template-columns: minmax(0, 1fr) minmax(0, .88fr); }
 @media (max-width: 1050px) and (min-width: 761px) { h1 { font-size: clamp(48px, 6.4vw, 72px); } .about-hero { gap: 30px; padding-inline: 0; } }
 @media (max-width: 760px) { .about-hero { grid-template-columns: minmax(0, 1fr); } h1 { font-size: clamp(38px, 12vw, 90px); } .empty-state { column-span: all; } }
@@ -166,3 +166,8 @@ h1 span { display: inline-block; padding-left: clamp(22px, 3vw, 54px); }
 :root { --outer: var(--paper); }
 .page-frame { border-width: 1px; border-radius: 10px; box-shadow: none; }
 @media (max-width: 760px) { .page-frame { border-width: 1px; border-radius: 8px; } }
+
+/* Photographs remain visually unchanged on hover and pointer activation. */
+.gallery .photo-card img, .gallery .photo-card:hover img, .gallery .photo-card button:active img, .lightbox img { opacity: 1; filter: none; transform: none; transition: none; animation: none; box-shadow: none; }
+.gallery .photo-card button:hover, .gallery .photo-card button:active { background: transparent; }
+.gallery .photo-card button { -webkit-tap-highlight-color: transparent; }
