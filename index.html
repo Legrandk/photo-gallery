@@ -93,12 +93,17 @@
             <path d="M7 17 17 7M7 7h10v10"/>
           </svg>
         </a>
-        <form class="contact-form" id="contact-form">
-          <label>Name<input name="name" autocomplete="name" required></label>
-          <label>Email<input name="email" type="email" autocomplete="email" required></label>
-          <label class="message-field">Message<textarea name="message" rows="5" required></textarea></label>
+        <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="301ff244-ab64-463a-ad69-6b142c9007be">
+          <input type="hidden" name="subject" value="Alexander Haundia — Portfolio enquiry">
+          <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+          <label>Name<input name="name" autocomplete="name" maxlength="120" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label class="message-field">Message<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+          <p class="contact-privacy">Your details are used to respond to your enquiry. Form submissions are processed by <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a>.</p>
+          <div class="captcha-field"><div class="h-captcha" data-captcha="true" data-size="compact"></div></div>
           <button type="submit" class="submit-button">Send message</button>
-          <p id="form-status" role="status">Preview only — message delivery is not configured.</p>
+          <p id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
       <div class="footer-bottom">
@@ -117,5 +122,6 @@
     </figure>
     <button class="lightbox-arrow lightbox-next" id="lightbox-next" type="button" aria-label="Next photograph">→</button>
   </dialog>
+  <script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>

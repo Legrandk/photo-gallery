@@ -176,7 +176,52 @@ window.addEventListener("scroll", updateNavigation, { passive: true });
 window.addEventListener("resize", updateNavigation);
 updateNavigation();
 loadGallery();
- document.querySelector("#contact-form").addEventListener("submit", event => {
+const contactForm = document.querySelector("#contact-form");
+const formStatus = document.querySelector("#form-status");
+const submitButton = contactForm.querySelector('button[type="submit"]');
+let sending = false;
+contactForm.addEventListener("submit", async event => {
   event.preventDefault();
-  document.querySelector("#form-status").textContent = "Message not sent: delivery is not configured. Please contact me on Instagram.";
+  if (sending) return;
+  const data = new FormData(contactForm);
+  if (!String(data.get("h-captcha-response") || "").trim()) {
+    formStatus.textContent = "Please complete the security check before sending.";
+    return;
+  }
+  if (data.has("botcheck")) {
+    formStatus.textContent = "Unable to submit. Please try again.";
+    return;
+  }
+  if (!String(data.get("name") || "").trim() || !String(data.get("message") || "").trim()) {
+    formStatus.textContent = "Please enter your name and message.";
+    return;
+  }
+  sending = true;
+  submitButton.disabled = true;
+  submitButton.textContent = "Sending…";
+  formStatus.textContent = "";
+  try {
+    const response = await fetch(contactForm.action, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: data,
+      credentials: "omit"
+    });
+    const result = await response.json();
+    if (response.ok && result.success === true) {
+      formStatus.textContent = "Thank you. Your message has been sent.";
+      contactForm.reset();
+    } else {
+      formStatus.textContent = response.status === 429
+        ? "Too many requests. Please try again later."
+        : "Your message could not be sent. Please try again or contact me on Instagram.";
+    }
+  } catch (error) {
+    formStatus.textContent = "Delivery could not be confirmed. Please check your connection or contact me on Instagram.";
+  } finally {
+    try { window.hcaptcha?.reset(); } catch (_) {}
+    sending = false;
+    submitButton.disabled = false;
+    submitButton.textContent = "Send message";
+  }
 });

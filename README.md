@@ -43,4 +43,4 @@ Deployment check: workflow runs on pushes to `main`.
 
 ## Development preview
 
-The 20 example catalogue entries use external Picsum image URLs, not original works or generated local files. Replace these with local images before publishing. The contact form is a layout preview only; configure a real form delivery endpoint before launch. Instagram is linked directly.
+The 20 example catalogue entries use external Picsum image URLs, not original works or generated local files. Replace these with local images before publishing. The contact form uses Web3Forms via browser-side POST with hCaptcha and a honeypot. The access key is a public form identifier, not a private API secret. Before testing or publishing, enable hCaptcha as the mandatory CAPTCHA provider in the Web3Forms dashboard; otherwise direct API requests may bypass the browser check. Verify delivery and rejection of requests without valid CAPTCHA. Review the privacy notice and applicable data protection requirements before launch. Instagram is linked directly.

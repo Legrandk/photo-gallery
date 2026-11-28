@@ -154,3 +154,9 @@ h1 span { display: inline-block; padding-left: clamp(22px, 3vw, 54px); }
 .instagram-link svg { flex-shrink: 0; }
 .instagram-handle { font-size: 13px; letter-spacing: .01em; }
 .instagram-external { color: var(--muted); }
+
+/* Contact form delivery and spam challenge */
+.contact-privacy, .captcha-field { grid-column: 1 / -1; }
+.contact-privacy { margin: 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.contact-privacy a { text-decoration: underline; }
+.submit-button:disabled { opacity: .5; cursor: wait; }
