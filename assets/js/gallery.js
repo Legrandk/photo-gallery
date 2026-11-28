@@ -77,7 +77,6 @@ function renderCurrentPhoto() {
   const image = document.createElement("img");
   image.alt = photo.alt || photo.title || "Photograph by Alexander Haundia";
   image.decoding = "async";
-  if (photo.album === "urban" && photo.placeholder) image.classList.add("monochrome-example");
   if (Number.isInteger(photo.width) && Number.isInteger(photo.height)) {
     image.width = photo.width;
     image.height = photo.height;
@@ -120,7 +119,6 @@ function showLightboxPhoto() {
   const photo = visiblePhotographs[activeIndex];
   if (!photo) return;
   lightboxImage.src = photo.src;
-  lightboxImage.classList.toggle("monochrome-example", photo.album === "urban" && Boolean(photo.placeholder));
   lightboxImage.alt = photo.alt || photo.title || "";
   document.querySelector("#lightbox-prev").disabled = activeIndex === 0;
   document.querySelector("#lightbox-next").disabled = activeIndex === visiblePhotographs.length - 1;

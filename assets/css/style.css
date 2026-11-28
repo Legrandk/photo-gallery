@@ -48,8 +48,7 @@ h1 span { display: inline-block; padding-left: clamp(22px, 3vw, 54px); }
 .photo-count { color: var(--muted); white-space: nowrap; }
 .gallery { columns: 3 260px; column-gap: 18px; padding: 34px 0 90px; min-height: 260px; }
 .photo-card { display: inline-block; width: 100%; margin: 0 0 18px; break-inside: avoid; cursor: zoom-in; }
-.photo-card img { display: block; width: 100%; height: auto; background: #e7e4dc; transition: opacity .25s ease; }
-.photo-card:hover img { opacity: .88; }
+.photo-card img { display: block; width: 100%; height: auto; background: transparent; }
 .empty-state { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--muted); }
 .empty-mark { font: 300 30px var(--serif); color: #a45b3e; }
 .empty-state p { margin: 14px 0 7px; color: var(--ink); font-size: 9px; font-weight: 600; letter-spacing: .14em; }
@@ -109,7 +108,7 @@ h1 span { display: inline-block; padding-left: clamp(22px, 3vw, 54px); }
 .about-hero { grid-template-columns: minmax(0, 1fr) minmax(0, .88fr); }
 @media (max-width: 1050px) and (min-width: 761px) { h1 { font-size: clamp(48px, 6.4vw, 72px); } .about-hero { gap: 30px; padding-inline: 0; } }
 @media (max-width: 760px) { .about-hero { grid-template-columns: minmax(0, 1fr); } h1 { font-size: clamp(38px, 12vw, 90px); } .empty-state { column-span: all; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .photo-card img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .empty-state { column-span: all; }
 
 /* Collection sequence: one photograph at a time, no mosaic or cropping. */
@@ -117,7 +116,6 @@ h1 span { display: inline-block; padding-left: clamp(22px, 3vw, 54px); }
 .photo-card { display: block; width: min(100%, 900px); margin: 0; }
 .photo-card button { width: 100%; }
 .photo-card img { width: auto; max-width: 100%; max-height: 82vh; height: auto; margin: auto; object-fit: contain; }
-.monochrome-example { filter: grayscale(1); }
 .empty-state { width: 100%; }
 .contact-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 760px; margin-top: 36px; }
 .contact-form label { display: grid; gap: 9px; font-size: 11px; letter-spacing: .08em; }
