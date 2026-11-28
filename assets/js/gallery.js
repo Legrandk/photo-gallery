@@ -3,7 +3,6 @@ const filtersRoot = document.querySelector("#album-filters");
 const emptyRoot = document.querySelector("#empty-state");
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = document.querySelector("#lightbox-image");
-const lightboxCaption = document.querySelector("#lightbox-caption");
 let photographs = [];
 let visiblePhotographs = [];
 let activeIndex = 0;
@@ -89,13 +88,7 @@ function renderCurrentPhoto() {
   trigger.setAttribute("aria-label", `View ${photo.title || "photograph"}`);
   trigger.append(image);
   trigger.addEventListener("click", () => openLightbox(activeIndex));
-  const caption = document.createElement("figcaption");
-  const title = document.createElement("span");
-  title.textContent = photo.title || "Untitled";
-  const location = document.createElement("span");
-  location.textContent = photo.location || "";
-  caption.append(title, location);
-  figure.append(trigger, caption);
+  figure.append(trigger);
   galleryRoot.insertBefore(figure, emptyRoot);
   if (hadPhotoFocus) trigger.focus({ preventScroll: true });
 }
@@ -129,7 +122,6 @@ function showLightboxPhoto() {
   lightboxImage.src = photo.src;
   lightboxImage.classList.toggle("monochrome-example", photo.album === "urban" && Boolean(photo.placeholder));
   lightboxImage.alt = photo.alt || photo.title || "";
-  lightboxCaption.textContent = [photo.title, photo.location].filter(Boolean).join(" · ");
   document.querySelector("#lightbox-prev").disabled = activeIndex === 0;
   document.querySelector("#lightbox-next").disabled = activeIndex === visiblePhotographs.length - 1;
 }
