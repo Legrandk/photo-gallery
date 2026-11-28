@@ -3,50 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f2ed">
-  <meta name="description" content="Photography by Alexander Haundia.">
-  <title>Alexander Haundia — Photography</title>
+  <meta name="theme-color" content="#e1dfdc">
+  <meta name="description" content="Photography and visual stories by Alexander Haundia.">
+  <title>Alexander Haundia — Photographer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/gallery.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="wordmark" href="./" aria-label="Alexander Haundia home">ALEXANDER<br>HAUNDIA<span class="wordmark-dot">.</span></a>
-    <p class="header-note">PHOTOGRAPHY<br><span>PORTFOLIO & SELECTED WORKS</span></p>
-    <a class="about-link" href="mailto:hello@alexanderhaundia.com">CONTACT <span aria-hidden="true">↗</span></a>
-  </header>
+  <div class="page-frame">
+    <header class="site-header">
+      <a class="monogram" href="#about" aria-label="Alexander Haundia home">AH</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link is-active" href="#about">About</a>
+        <a class="nav-link" href="#portfolio">Portfolio</a>
+        <a class="nav-link" href="#contacts">Contacts</a>
+      </nav>
+    </header>
 
-  <main>
-    <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow">VISUAL STORIES · EST. 2026</p>
-      <h1 id="page-title">A way of <em>seeing.</em></h1>
-      <p class="intro-copy">A collection of moments, places and perspectives.<br>Photography by Alexander Haundia.</p>
-    </section>
+    <main>
+      <section class="about-hero" id="about" aria-labelledby="page-title">
+        <div class="about-copy">
+          <p class="eyebrow">PHOTOGRAPHER · VISUAL STORIES</p>
+          <h1 id="page-title">Alexander<br><span>Haundia.</span></h1>
+          <div class="bio-copy">
+            <p>Photography is a way of observing, collecting and interpreting the world around us.</p>
+            <p>A personal selection of moments, places and perspectives. An ongoing visual journal by Alexander Haundia.</p>
+          </div>
+          <a class="text-link about-portfolio-link" href="#portfolio">EXPLORE THE PORTFOLIO <span aria-hidden="true">↗</span></a>
+          <div class="social-links">
+            <a class="text-link" href="#contacts">CONTACT</a>
+            <span class="social-separator">·</span>
+            <span class="social-note">PHOTOGRAPHY PORTFOLIO</span>
+          </div>
+        </div>
 
-    <nav class="filters" aria-label="Filter photographs">
-      <div class="filter-list" id="album-filters">
-        <button class="filter-button is-active" type="button" data-album="all" aria-pressed="true">ALL WORK</button>
+        <div class="portrait-placeholder" role="img" aria-label="Portrait photograph of Alexander Haundia to be added">
+          <span class="portrait-monogram">AH</span>
+          <span class="portrait-caption">PORTRAIT<br>TO BE ADDED</span>
+        </div>
+      </section>
+
+      <section class="portfolio-section" id="portfolio" aria-labelledby="portfolio-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A SELECTION OF PHOTOGRAPHS</p>
+            <h2 id="portfolio-title">Selected <em>work.</em></h2>
+          </div>
+          <span class="section-index">01 — PORTFOLIO</span>
+        </div>
+
+        <nav class="filters" aria-label="Filter photographs">
+          <div class="filter-list" id="album-filters">
+            <button class="filter-button is-active" type="button" data-album="all" aria-pressed="true">ALL WORK</button>
+          </div>
+          <span class="photo-count" id="photo-count">0 PHOTOGRAPHS</span>
+        </nav>
+
+        <section class="gallery" id="gallery" aria-label="Photography gallery">
+          <div class="empty-state" id="empty-state">
+            <span class="empty-mark" aria-hidden="true">＋</span>
+            <p>THE COLLECTION IS TAKING SHAPE</p>
+            <span>Photographs will appear here soon.</span>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contacts">
+      <div>
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h2>Let's <em>connect.</em></h2>
+        <p class="contact-note">Contact details and social links will be added here.</p>
       </div>
-      <span class="photo-count" id="photo-count">0 PHOTOGRAPHS</span>
-    </nav>
-
-    <section class="gallery" id="gallery" aria-label="Photography gallery">
-      <div class="empty-state" id="empty-state">
-        <span class="empty-mark" aria-hidden="true">＋</span>
-        <p>THE COLLECTION IS TAKING SHAPE</p>
-        <span>Photographs will appear here soon.</span>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> ALEXANDER HAUNDIA</span>
+        <a href="#about">BACK TO TOP ↑</a>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <span>© <span id="year"></span> ALEXANDER HAUNDIA</span>
-    <span>MADE TO BE SEEN, NOT SCROLLED PAST.</span>
-    <a href="#page-title">BACK TO TOP ↑</a>
-  </footer>
+    </footer>
+  </div>
 
   <dialog class="lightbox" id="lightbox" aria-label="Photograph viewer">
     <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image viewer">×</button>
