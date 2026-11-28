@@ -160,3 +160,8 @@ h1 span { display: inline-block; padding-left: clamp(22px, 3vw, 54px); }
 .contact-privacy { margin: 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
 .contact-privacy a { text-decoration: underline; }
 .submit-button:disabled { opacity: .5; cursor: wait; }
+
+/* Uniform ivory background and fine editorial frame */
+:root { --outer: var(--paper); }
+.page-frame { border-width: 1px; border-radius: 10px; box-shadow: none; }
+@media (max-width: 760px) { .page-frame { border-width: 1px; border-radius: 8px; } }
