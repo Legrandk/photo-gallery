@@ -1,2 +1,40 @@
-# photo-gallery
-Personal photography gallery
+# Alexander Haundia — Photography
+
+A minimal, responsive photography portfolio built with plain HTML, CSS and JavaScript.
+
+## Project structure
+
+- `index.html` — gallery page and lightbox markup
+- `assets/css/style.css` — responsive editorial styling
+- `assets/js/gallery.js` — album filters, Masonry-style columns and lightbox behavior
+- `data/gallery.json` — album and photograph catalogue
+- `assets/images/` — add your optimized photographs here
+
+## Add photographs
+
+1. Copy optimized image files into `assets/images/`.
+2. Add an entry to `photographs` in `data/gallery.json`, for example:
+
+```json
+{
+  "src": "assets/images/my-photo.webp",
+  "alt": "A short description of the photograph",
+  "title": "My photograph",
+  "location": "Basque Country",
+  "album": "landscape"
+}
+```
+
+Available album IDs: `landscape`, `urban`, `people`, and `details`.
+
+The gallery uses CSS columns, so each image keeps its natural aspect ratio. Use descriptive filenames and WebP where practical.
+
+## Run locally
+
+Open the folder in VS Code and use a local static server (for example, the Live Server extension). The gallery loads its catalogue from `data/gallery.json`, so opening `index.html` directly as a file may prevent the catalogue from loading.
+
+## Deploy
+
+The GitHub Actions workflow in `.github/workflows/pages.yml` deploys the site when changes are pushed to `main`.
+
+In GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The first deployment starts after that setting is saved and a workflow run completes.
