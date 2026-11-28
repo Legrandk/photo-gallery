@@ -1,0 +1,9 @@
+{
+  "albums": [
+    { "id": "landscape", "label": "LANDSCAPES" },
+    { "id": "urban", "label": "URBAN" },
+    { "id": "people", "label": "PEOPLE" },
+    { "id": "details", "label": "DETAILS" }
+  ],
+  "photographs": []
+}
