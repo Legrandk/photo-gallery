@@ -46,32 +46,19 @@ function renderFilters(albums) {
   });
 }
 
-const galleryControls = document.querySelector("#gallery-controls");
-const galleryPosition = document.querySelector("#gallery-position");
-const galleryPrev = document.querySelector("#gallery-prev");
-const galleryNext = document.querySelector("#gallery-next");
+const lightboxPrev = document.querySelector("#lightbox-prev");
+const lightboxNext = document.querySelector("#lightbox-next");
+const lightboxClose = document.querySelector("#lightbox-close");
+let coverTrigger = null;
 
 function renderGallery(albumId) {
   visiblePhotographs = photographs.filter(photo => photo.album === albumId);
   activeIndex = 0;
-  renderCurrentPhoto();
-}
-
-function renderCurrentPhoto() {
-  const previousCard = galleryRoot.querySelector(".photo-card");
-  const hadPhotoFocus = previousCard?.contains(document.activeElement);
-  previousCard?.remove();
-  const total = visiblePhotographs.length;
-  emptyRoot.hidden = total > 0;
-  galleryControls.hidden = total === 0;
-  galleryPrev.disabled = activeIndex <= 0;
-  galleryNext.disabled = activeIndex >= total - 1;
-  if (document.activeElement === galleryPrev && galleryPrev.disabled) galleryNext.disabled ? galleryRoot.focus({ preventScroll: true }) : galleryNext.focus({ preventScroll: true });
-  if (document.activeElement === galleryNext && galleryNext.disabled) galleryPrev.disabled ? galleryRoot.focus({ preventScroll: true }) : galleryPrev.focus({ preventScroll: true });
-  galleryPosition.textContent = total ? (visiblePhotographs[activeIndex].title || "Photograph") : "No photographs";
-  if (!total) return;
-
-  const photo = visiblePhotographs[activeIndex];
+  galleryRoot.querySelector(".photo-card")?.remove();
+  coverTrigger = null;
+  emptyRoot.hidden = visiblePhotographs.length > 0;
+  if (!visiblePhotographs.length) return;
+  const photo = visiblePhotographs[0];
   const figure = document.createElement("figure");
   figure.className = "photo-card";
   const image = document.createElement("img");
@@ -84,48 +71,36 @@ function renderCurrentPhoto() {
   image.src = photo.src;
   const trigger = document.createElement("button");
   trigger.type = "button";
-  trigger.setAttribute("aria-label", `View ${photo.title || "photograph"}`);
+  trigger.setAttribute("aria-label", "Open " + (filtersRoot.querySelector(".is-active")?.textContent || "photography") + " collection");
+  trigger.setAttribute("aria-haspopup", "dialog");
   trigger.append(image);
-  trigger.addEventListener("click", () => openLightbox(activeIndex));
+  trigger.addEventListener("click", openLightbox);
   figure.append(trigger);
   galleryRoot.insertBefore(figure, emptyRoot);
-  if (hadPhotoFocus) trigger.focus({ preventScroll: true });
+  coverTrigger = trigger;
 }
 
-function moveGallery(direction) {
-  const next = activeIndex + direction;
-  if (next < 0 || next >= visiblePhotographs.length) return;
-  activeIndex = next;
-  renderCurrentPhoto();
-}
-
-galleryPrev.addEventListener("click", () => moveGallery(-1));
-galleryNext.addEventListener("click", () => moveGallery(1));
-galleryRoot.addEventListener("keydown", event => {
-  if (lightbox.open || event.altKey || event.ctrlKey || event.metaKey) return;
-  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-    event.preventDefault();
-    moveGallery(event.key === "ArrowLeft" ? -1 : 1);
-  }
-});
-
-function openLightbox(index) {
-  activeIndex = index;
+function openLightbox() {
+  if (!visiblePhotographs.length || lightbox.open) return;
+  activeIndex = 0;
   showLightboxPhoto();
-  if (typeof lightbox.showModal === "function") lightbox.showModal();
+  lightbox.showModal();
+  document.body.classList.add("viewer-open");
+  lightboxClose.focus({ preventScroll: true });
 }
 
 function showLightboxPhoto() {
   const photo = visiblePhotographs[activeIndex];
   if (!photo) return;
   lightboxImage.src = photo.src;
-  lightboxImage.alt = photo.alt || photo.title || "";
-  document.querySelector("#lightbox-prev").disabled = activeIndex === 0;
-  document.querySelector("#lightbox-next").disabled = activeIndex === visiblePhotographs.length - 1;
+  lightboxImage.alt = photo.alt || photo.title || "Photograph";
+  lightboxPrev.disabled = activeIndex === 0;
+  lightboxNext.disabled = activeIndex === visiblePhotographs.length - 1;
+  if (document.activeElement === lightboxPrev && lightboxPrev.disabled) (lightboxNext.disabled ? lightboxClose : lightboxNext).focus({ preventScroll: true });
+  if (document.activeElement === lightboxNext && lightboxNext.disabled) (lightboxPrev.disabled ? lightboxClose : lightboxPrev).focus({ preventScroll: true });
 }
 
 function moveLightbox(direction) {
-  if (!visiblePhotographs.length) return;
   const next = activeIndex + direction;
   if (next < 0 || next >= visiblePhotographs.length) return;
   activeIndex = next;
@@ -133,20 +108,38 @@ function moveLightbox(direction) {
 }
 
 lightbox.addEventListener("close", () => {
-  renderCurrentPhoto();
-  galleryRoot.querySelector(".photo-card button")?.focus({ preventScroll: true });
+  document.body.classList.remove("viewer-open");
+  activeIndex = 0;
+  coverTrigger?.focus({ preventScroll: true });
 });
-document.querySelector("#lightbox-close").addEventListener("click", () => lightbox.close());
-document.querySelector("#lightbox-prev").addEventListener("click", () => moveLightbox(-1));
-document.querySelector("#lightbox-next").addEventListener("click", () => moveLightbox(1));
-lightbox.addEventListener("click", (event) => {
-  if (event.target === lightbox) lightbox.close();
+lightboxClose.addEventListener("click", () => lightbox.close());
+lightboxPrev.addEventListener("click", () => moveLightbox(-1));
+lightboxNext.addEventListener("click", () => moveLightbox(1));
+lightbox.addEventListener("click", event => {
+  if (event.target !== lightbox) return;
+  const rect = lightbox.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) lightbox.close();
 });
-document.addEventListener("keydown", (event) => {
-  if (!lightbox.open) return;
-  if (event.key === "ArrowLeft") moveLightbox(-1);
-  if (event.key === "ArrowRight") moveLightbox(1);
+lightbox.addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    moveLightbox(event.key === "ArrowLeft" ? -1 : 1);
+  }
 });
+
+let touchStart = null;
+lightbox.querySelector("figure").addEventListener("touchstart", event => {
+  touchStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+}, { passive: true });
+lightbox.querySelector("figure").addEventListener("touchend", event => {
+  if (!touchStart) return;
+  const dx = event.changedTouches[0].clientX - touchStart.x;
+  const dy = event.changedTouches[0].clientY - touchStart.y;
+  touchStart = null;
+  if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.4) moveLightbox(dx < 0 ? 1 : -1);
+}, { passive: true });
+lightbox.querySelector("figure").addEventListener("touchcancel", () => { touchStart = null; });
 
 function updateNavigation() {
   const links = [...document.querySelectorAll(".main-nav .nav-link")];

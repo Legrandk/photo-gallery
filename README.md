@@ -27,7 +27,7 @@ A minimal, responsive photography portfolio built with plain HTML, CSS and JavaS
 
 Available collection IDs: `urban` and `nebraska`.
 
-The gallery displays a single photograph at a time, retaining its natural aspect ratio. Left/right controls beside the photograph and arrow keys (when the viewer has focus) navigate the selected collection. The sequence stops at either end; selecting a collection starts at its first photograph. Use descriptive filenames and WebP where practical.
+The portfolio shows the first photograph of the selected collection as its cover, without navigation controls. Opening the cover launches the collection viewer at its first photograph. Navigate with arrows, keyboard or horizontal swipe on touch screens. The sequence stops at either end; closing returns to the cover. All photographs retain their natural aspect ratio. Only the cover has a subtle hover enlargement on fine-pointer devices with motion enabled. Use descriptive filenames and WebP where practical.
 
 ## Run locally
 
