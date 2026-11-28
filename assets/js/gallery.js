@@ -68,8 +68,16 @@ function renderGallery(albumId) {
     const location = document.createElement("span");
     location.textContent = photo.location || "";
     caption.append(title, location);
-    figure.append(image, caption);
-    figure.addEventListener("click", () => openLightbox(index));
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.setAttribute("aria-label", `View ${photo.title || "photograph"}`);
+    trigger.append(image);
+    trigger.addEventListener("click", () => openLightbox(index));
+    if (Number.isInteger(photo.width) && Number.isInteger(photo.height)) {
+      image.width = photo.width;
+      image.height = photo.height;
+    }
+    figure.append(trigger, caption);
     galleryRoot.insertBefore(figure, emptyRoot);
   });
 }
@@ -106,4 +114,21 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") moveLightbox(1);
 });
 
+function updateNavigation() {
+  const links = [...document.querySelectorAll(".main-nav .nav-link")];
+  const sections = links.map(link => document.querySelector(link.hash));
+  let current = 0;
+  sections.forEach((section, index) => {
+    if (section && section.getBoundingClientRect().top <= window.innerHeight * .35) current = index;
+  });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = links.length - 1;
+  links.forEach((link, index) => {
+    link.classList.toggle("is-active", index === current);
+    if (index === current) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("scroll", updateNavigation, { passive: true });
+window.addEventListener("resize", updateNavigation);
+updateNavigation();
 loadGallery();

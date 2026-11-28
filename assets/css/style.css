@@ -103,3 +103,14 @@ h1 span { display: inline-block; padding-left: clamp(22px, 3vw, 54px); }
   .nav-link { font-size: 10px; }
   .social-note { font-size: 8px; }
 }
+
+/* Accessibility and narrow-screen refinements */
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.lightbox :focus-visible { outline-color: white; }
+.photo-card button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.about-hero { grid-template-columns: minmax(0, 1fr) minmax(0, .88fr); }
+@media (max-width: 1050px) and (min-width: 761px) { h1 { font-size: clamp(48px, 6.4vw, 72px); } .about-hero { gap: 30px; padding-inline: 0; } }
+@media (max-width: 760px) { .about-hero { grid-template-columns: minmax(0, 1fr); } h1 { font-size: clamp(38px, 12vw, 90px); } .empty-state { column-span: all; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .photo-card img { transition: none; } }
+.empty-state { column-span: all; }
