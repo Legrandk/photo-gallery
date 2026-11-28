@@ -38,3 +38,5 @@ Open the folder in VS Code and use a local static server (for example, the Live 
 The GitHub Actions workflow in `.github/workflows/pages.yml` deploys the site when changes are pushed to `main`.
 
 In GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The first deployment starts after that setting is saved and a workflow run completes.
+
+Deployment check: workflow runs on pushes to `main`.
