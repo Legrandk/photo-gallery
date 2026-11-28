@@ -148,3 +148,9 @@ h1 span { display: inline-block; padding-left: clamp(22px, 3vw, 54px); }
 #gallery-position { color: var(--muted); font-variant-numeric: tabular-nums; }
 .gallery-controls button:disabled, .lightbox-arrow:disabled { opacity: .3; cursor: default; }
 @media (max-width: 600px) { .gallery { gap: 12px; padding-bottom: 45px; } .gallery .photo-card button { height: clamp(220px, 52vh, 460px); } .gallery-controls button span { font-size: 9px; } }
+
+/* Instagram profile link */
+.instagram-link { gap: 10px; margin-left: 0; text-decoration: none; }
+.instagram-link svg { flex-shrink: 0; }
+.instagram-handle { font-size: 13px; letter-spacing: .01em; }
+.instagram-external { color: var(--muted); }
