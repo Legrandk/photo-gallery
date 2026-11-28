@@ -1,6 +1,5 @@
 const galleryRoot = document.querySelector("#gallery");
 const filtersRoot = document.querySelector("#album-filters");
-const countRoot = document.querySelector("#photo-count");
 const emptyRoot = document.querySelector("#empty-state");
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = document.querySelector("#lightbox-image");
@@ -56,7 +55,6 @@ const galleryNext = document.querySelector("#gallery-next");
 function renderGallery(albumId) {
   visiblePhotographs = photographs.filter(photo => photo.album === albumId);
   activeIndex = 0;
-  countRoot.textContent = `${visiblePhotographs.length} PHOTOGRAPH${visiblePhotographs.length === 1 ? "" : "S"}`;
   renderCurrentPhoto();
 }
 
@@ -69,7 +67,9 @@ function renderCurrentPhoto() {
   galleryControls.hidden = total === 0;
   galleryPrev.disabled = activeIndex <= 0;
   galleryNext.disabled = activeIndex >= total - 1;
-  galleryPosition.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+  if (document.activeElement === galleryPrev && galleryPrev.disabled) galleryNext.disabled ? galleryRoot.focus({ preventScroll: true }) : galleryNext.focus({ preventScroll: true });
+  if (document.activeElement === galleryNext && galleryNext.disabled) galleryPrev.disabled ? galleryRoot.focus({ preventScroll: true }) : galleryPrev.focus({ preventScroll: true });
+  galleryPosition.textContent = total ? (visiblePhotographs[activeIndex].title || "Photograph") : "No photographs";
   if (!total) return;
 
   const photo = visiblePhotographs[activeIndex];

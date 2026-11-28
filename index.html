@@ -59,7 +59,6 @@
           <div class="filter-list" id="album-filters">
             
           </div>
-          <span class="photo-count" id="photo-count" aria-live="polite">0 PHOTOGRAPHS</span>
         </nav>
 
         <section class="gallery" id="gallery" aria-label="Photography gallery" tabindex="0">
@@ -68,11 +67,11 @@
             <p>THE COLLECTION IS TAKING SHAPE</p>
             <span>Photographs will appear here soon.</span>
           </div>
-          <nav class="gallery-controls" id="gallery-controls" aria-label="Photograph navigation" hidden>
-            <button type="button" id="gallery-prev" aria-label="Previous photograph">← <span>Previous</span></button>
-            <span id="gallery-position" role="status" aria-live="polite" aria-atomic="true">01 / 10</span>
-            <button type="button" id="gallery-next" aria-label="Next photograph"><span>Next</span> →</button>
-          </nav>
+          <div class="gallery-controls" id="gallery-controls" role="group" aria-label="Photograph navigation" hidden>
+            <button type="button" id="gallery-prev" aria-label="Previous photograph"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <span class="visually-hidden" id="gallery-position" role="status" aria-live="polite" aria-atomic="true"></span>
+            <button type="button" id="gallery-next" aria-label="Next photograph"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          </div>
         </section>
       </section>
     </main>
