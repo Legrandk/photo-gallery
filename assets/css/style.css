@@ -130,7 +130,9 @@ h1 span { display: inline-block; padding-left: clamp(22px, 3vw, 54px); }
 .message-field, #form-status { grid-column: 1 / -1; }
 .submit-button { justify-self: start; border: 0; padding: 14px 22px; background: var(--ink); color: var(--paper); cursor: pointer; font: inherit; font-size: 11px; letter-spacing: .08em; }
 #form-status { margin: 0; font-size: 12px; color: var(--muted); }
-.instagram-link { margin-top: 12px; }
+.instagram-link { display: inline-flex; align-items: center; justify-content: center; margin-top: 12px; min-width: 44px; min-height: 44px; margin-left: -10px; color: var(--ink); transition: opacity .2s ease; }
+.instagram-link:hover { opacity: .6; }
+@media (prefers-reduced-motion: reduce) { .instagram-link { transition: none; } }
 @media (max-width: 600px) { .contact-form { grid-template-columns: 1fr; } .gallery { gap: 38px; padding-top: 30px; } }
 
 /* Single-image collection viewer. Fixed stage keeps navigation stable. */
