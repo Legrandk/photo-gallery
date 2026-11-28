@@ -62,12 +62,17 @@
           <span class="photo-count" id="photo-count" aria-live="polite">0 PHOTOGRAPHS</span>
         </nav>
 
-        <section class="gallery" id="gallery" aria-label="Photography gallery">
+        <section class="gallery" id="gallery" aria-label="Photography gallery" tabindex="0">
           <div class="empty-state" id="empty-state">
             <span class="empty-mark" aria-hidden="true">＋</span>
             <p>THE COLLECTION IS TAKING SHAPE</p>
             <span>Photographs will appear here soon.</span>
           </div>
+          <nav class="gallery-controls" id="gallery-controls" aria-label="Photograph navigation" hidden>
+            <button type="button" id="gallery-prev" aria-label="Previous photograph">← <span>Previous</span></button>
+            <span id="gallery-position" role="status" aria-live="polite" aria-atomic="true">01 / 10</span>
+            <button type="button" id="gallery-next" aria-label="Next photograph"><span>Next</span> →</button>
+          </nav>
         </section>
       </section>
     </main>

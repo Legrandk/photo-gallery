@@ -132,3 +132,17 @@ h1 span { display: inline-block; padding-left: clamp(22px, 3vw, 54px); }
 #form-status { margin: 0; font-size: 12px; color: var(--muted); }
 .instagram-link { margin-top: 12px; }
 @media (max-width: 600px) { .contact-form { grid-template-columns: 1fr; } .gallery { gap: 38px; padding-top: 30px; } }
+
+/* Single-image collection viewer. Fixed stage keeps navigation stable. */
+.gallery { gap: 20px; padding-bottom: 65px; }
+.gallery .photo-card { width: min(100%, 1000px); }
+.gallery .photo-card button { height: clamp(240px, 62vh, 700px); display: flex; align-items: center; justify-content: center; }
+.gallery .photo-card img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.gallery .photo-card figcaption { min-height: 28px; }
+.gallery-controls { width: min(100%, 1000px); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
+.gallery-controls button { border: 0; background: transparent; color: var(--ink); cursor: pointer; min-height: 44px; padding: 8px 0; font: 400 20px var(--sans); display: flex; align-items: center; gap: 10px; }
+.gallery-controls button:last-child { justify-self: end; }
+.gallery-controls button span, #gallery-position { font: 600 10px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+#gallery-position { color: var(--muted); font-variant-numeric: tabular-nums; }
+.gallery-controls button:disabled, .lightbox-arrow:disabled { opacity: .3; cursor: default; }
+@media (max-width: 600px) { .gallery { gap: 12px; padding-bottom: 45px; } .gallery .photo-card button { height: clamp(220px, 52vh, 460px); } .gallery-controls button span { font-size: 9px; } }

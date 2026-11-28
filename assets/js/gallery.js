@@ -48,40 +48,74 @@ function renderFilters(albums) {
   });
 }
 
-function renderGallery(albumId) {
-  visiblePhotographs = photographs.filter((photo) => photo.album === albumId);
-  galleryRoot.querySelectorAll(".photo-card").forEach((card) => card.remove());
-  emptyRoot.hidden = visiblePhotographs.length > 0;
-  countRoot.textContent = `${visiblePhotographs.length} PHOTOGRAPH${visiblePhotographs.length === 1 ? "" : "S"}`;
+const galleryControls = document.querySelector("#gallery-controls");
+const galleryPosition = document.querySelector("#gallery-position");
+const galleryPrev = document.querySelector("#gallery-prev");
+const galleryNext = document.querySelector("#gallery-next");
 
-  visiblePhotographs.forEach((photo, index) => {
-    const figure = document.createElement("figure");
-    figure.className = "photo-card";
-    const image = document.createElement("img");
-    image.src = photo.src;
-    image.alt = photo.alt || photo.title || "Photograph by Alexander Haundia";
-    image.loading = index === 0 ? "eager" : "lazy";
-    if (photo.album === "urban" && photo.placeholder) image.classList.add("monochrome-example");
-    image.decoding = "async";
-    const caption = document.createElement("figcaption");
-    const title = document.createElement("span");
-    title.textContent = photo.title || "Untitled";
-    const location = document.createElement("span");
-    location.textContent = photo.location || "";
-    caption.append(title, location);
-    const trigger = document.createElement("button");
-    trigger.type = "button";
-    trigger.setAttribute("aria-label", `View ${photo.title || "photograph"}`);
-    trigger.append(image);
-    trigger.addEventListener("click", () => openLightbox(index));
-    if (Number.isInteger(photo.width) && Number.isInteger(photo.height)) {
-      image.width = photo.width;
-      image.height = photo.height;
-    }
-    figure.append(trigger, caption);
-    galleryRoot.insertBefore(figure, emptyRoot);
-  });
+function renderGallery(albumId) {
+  visiblePhotographs = photographs.filter(photo => photo.album === albumId);
+  activeIndex = 0;
+  countRoot.textContent = `${visiblePhotographs.length} PHOTOGRAPH${visiblePhotographs.length === 1 ? "" : "S"}`;
+  renderCurrentPhoto();
 }
+
+function renderCurrentPhoto() {
+  const previousCard = galleryRoot.querySelector(".photo-card");
+  const hadPhotoFocus = previousCard?.contains(document.activeElement);
+  previousCard?.remove();
+  const total = visiblePhotographs.length;
+  emptyRoot.hidden = total > 0;
+  galleryControls.hidden = total === 0;
+  galleryPrev.disabled = activeIndex <= 0;
+  galleryNext.disabled = activeIndex >= total - 1;
+  galleryPosition.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+  if (!total) return;
+
+  const photo = visiblePhotographs[activeIndex];
+  const figure = document.createElement("figure");
+  figure.className = "photo-card";
+  const image = document.createElement("img");
+  image.alt = photo.alt || photo.title || "Photograph by Alexander Haundia";
+  image.decoding = "async";
+  if (photo.album === "urban" && photo.placeholder) image.classList.add("monochrome-example");
+  if (Number.isInteger(photo.width) && Number.isInteger(photo.height)) {
+    image.width = photo.width;
+    image.height = photo.height;
+  }
+  image.src = photo.src;
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.setAttribute("aria-label", `View ${photo.title || "photograph"}`);
+  trigger.append(image);
+  trigger.addEventListener("click", () => openLightbox(activeIndex));
+  const caption = document.createElement("figcaption");
+  const title = document.createElement("span");
+  title.textContent = photo.title || "Untitled";
+  const location = document.createElement("span");
+  location.textContent = photo.location || "";
+  caption.append(title, location);
+  figure.append(trigger, caption);
+  galleryRoot.insertBefore(figure, emptyRoot);
+  if (hadPhotoFocus) trigger.focus({ preventScroll: true });
+}
+
+function moveGallery(direction) {
+  const next = activeIndex + direction;
+  if (next < 0 || next >= visiblePhotographs.length) return;
+  activeIndex = next;
+  renderCurrentPhoto();
+}
+
+galleryPrev.addEventListener("click", () => moveGallery(-1));
+galleryNext.addEventListener("click", () => moveGallery(1));
+galleryRoot.addEventListener("keydown", event => {
+  if (lightbox.open || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    moveGallery(event.key === "ArrowLeft" ? -1 : 1);
+  }
+});
 
 function openLightbox(index) {
   activeIndex = index;
@@ -96,14 +130,22 @@ function showLightboxPhoto() {
   lightboxImage.classList.toggle("monochrome-example", photo.album === "urban" && Boolean(photo.placeholder));
   lightboxImage.alt = photo.alt || photo.title || "";
   lightboxCaption.textContent = [photo.title, photo.location].filter(Boolean).join(" · ");
+  document.querySelector("#lightbox-prev").disabled = activeIndex === 0;
+  document.querySelector("#lightbox-next").disabled = activeIndex === visiblePhotographs.length - 1;
 }
 
 function moveLightbox(direction) {
   if (!visiblePhotographs.length) return;
-  activeIndex = (activeIndex + direction + visiblePhotographs.length) % visiblePhotographs.length;
+  const next = activeIndex + direction;
+  if (next < 0 || next >= visiblePhotographs.length) return;
+  activeIndex = next;
   showLightboxPhoto();
 }
 
+lightbox.addEventListener("close", () => {
+  renderCurrentPhoto();
+  galleryRoot.querySelector(".photo-card button")?.focus({ preventScroll: true });
+});
 document.querySelector("#lightbox-close").addEventListener("click", () => lightbox.close());
 document.querySelector("#lightbox-prev").addEventListener("click", () => moveLightbox(-1));
 document.querySelector("#lightbox-next").addEventListener("click", () => moveLightbox(1));
