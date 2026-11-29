@@ -201,3 +201,8 @@ body.viewer-open { overflow: hidden; }
 .lightbox[open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 .lightbox figure { position: relative; display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; }
 .lightbox figure img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; object-position: center; }
+
+/* About portrait: retain the original composition on every screen. */
+.about-portrait { margin: 0; min-width: 0; display: flex; align-items: center; justify-content: center; }
+.about-portrait img { display: block; width: auto; height: auto; max-width: 100%; max-height: 680px; object-fit: contain; }
+@media (max-width: 760px) { .about-portrait img { max-height: 560px; } }
