@@ -73,7 +73,10 @@ function renderGallery(albumId) {
   trigger.type = "button";
   trigger.setAttribute("aria-label", "Open " + (filtersRoot.querySelector(".is-active")?.textContent || "photography") + " collection");
   trigger.setAttribute("aria-haspopup", "dialog");
-  trigger.append(image);
+  const coverArt = document.createElement("span");
+  coverArt.className = "cover-art";
+  coverArt.append(image);
+  trigger.append(coverArt);
   trigger.addEventListener("click", openLightbox);
   figure.append(trigger);
   galleryRoot.insertBefore(figure, emptyRoot);
