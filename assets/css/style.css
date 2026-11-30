@@ -206,3 +206,8 @@ body.viewer-open { overflow: hidden; }
 .about-portrait { margin: 0; min-width: 0; display: flex; align-items: center; justify-content: center; }
 .about-portrait img { display: block; width: auto; height: auto; max-width: 100%; max-height: 680px; object-fit: contain; border-radius: 20px; clip-path: inset(0 round 20px); }
 @media (max-width: 760px) { .about-portrait img { max-height: 560px; } }
+
+/* Reveal the security challenge only when the visitor starts a message. */
+.captcha-field:not([hidden]) { animation: captcha-reveal 500ms ease-out both; }
+@keyframes captcha-reveal { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .captcha-field:not([hidden]) { animation: none; } }

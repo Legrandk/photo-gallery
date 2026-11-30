@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
-  <script src="assets/js/gallery.js" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <script src="assets/js/gallery.js?v=3" defer></script>
 </head>
 <body>
   <div class="page-frame">
@@ -94,7 +94,7 @@
           <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
           <label class="message-field">Message<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
           <p class="contact-privacy">Your details are used to respond to your enquiry. Form submissions are processed by <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a>.</p>
-          <div class="captcha-field"><div class="h-captcha" data-captcha="true" data-size="compact"></div></div>
+          <div class="captcha-field" hidden><div class="h-captcha" data-captcha="true" data-size="compact"></div></div>
           <button type="submit" class="submit-button">Send message</button>
           <p id="form-status" role="status" aria-live="polite"></p>
         </form>
