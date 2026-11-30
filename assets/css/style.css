@@ -212,5 +212,8 @@ body.viewer-open { overflow: hidden; }
 @keyframes captcha-reveal { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .captcha-field:not([hidden]) { animation: none; } }
 
-/* Keep the submit button on its own row, above the security challenge. */
-.contact-form .submit-button { grid-column: 1 / -1; }
+/* Keep the submit button anchored while the challenge appears to its right. */
+.contact-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; }
+.contact-actions .submit-button { flex: 0 0 auto; align-self: flex-start; }
+.contact-actions .captcha-field { flex: 0 0 auto; max-width: 100%; }
+@media (max-width: 420px) { .contact-actions { flex-direction: column; gap: 14px; } }
