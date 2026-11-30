@@ -165,18 +165,10 @@ loadGallery();
 const contactForm = document.querySelector("#contact-form");
 const formStatus = document.querySelector("#form-status");
 const submitButton = contactForm.querySelector('button[type="submit"]');
-const messageInput = contactForm.querySelector('textarea[name="message"]');
 const captchaField = contactForm.querySelector(".captcha-field");
 function revealCaptcha() {
   captchaField.hidden = false;
 }
-function revealCaptchaForMessage() {
-  if (messageInput.value.trim()) revealCaptcha();
-}
-messageInput.addEventListener("input", revealCaptchaForMessage);
-messageInput.addEventListener("change", revealCaptchaForMessage);
-window.addEventListener("pageshow", revealCaptchaForMessage);
-revealCaptchaForMessage();
 let sending = false;
 contactForm.addEventListener("submit", async event => {
   event.preventDefault();
