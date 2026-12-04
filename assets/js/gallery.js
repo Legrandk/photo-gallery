@@ -6,7 +6,9 @@ const lightboxImage = document.querySelector("#lightbox-image");
 let albums = [];
 let photographs = [];
 let visiblePhotographs = [];
-let activeIndex = 0;
+let activeIndex = -1;
+let activeAlbumTitle = "";
+const viewerTitle = document.querySelector("#lightbox-title");
 
 const copyrightStartYear = 2026;
 const currentYear = new Date().getFullYear();
@@ -83,10 +85,14 @@ function setLoading(value, message = "") {
   loadStatus.classList.toggle("is-loading", value);
   loadStatus.textContent = value ? "Loading…" : message;
   lightboxImage.setAttribute("aria-busy", String(value));
-  lightboxPrev.setAttribute("aria-disabled", String(value || activeIndex === 0));
-  lightboxNext.setAttribute("aria-disabled", String(value || activeIndex === visiblePhotographs.length - 1));
-  lightboxPrev.disabled = activeIndex === 0;
-  lightboxNext.disabled = activeIndex === visiblePhotographs.length - 1;
+  const atStart = activeIndex === -1;
+  const atEnd = activeIndex === visiblePhotographs.length - 1;
+  lightboxPrev.hidden = atStart;
+  lightboxNext.hidden = atEnd;
+  lightboxPrev.disabled = atStart;
+  lightboxNext.disabled = atEnd;
+  lightboxPrev.setAttribute("aria-disabled", String(value || atStart));
+  lightboxNext.setAttribute("aria-disabled", String(value || atEnd));
 }
 
 function preloadNeighbours() {
@@ -108,6 +114,7 @@ function renderGallery(albumId) {
   emptyRoot.hidden = visiblePhotographs.length > 0;
   if (!visiblePhotographs.length) return;
   const album = albums.find(item => item.id === albumId);
+  activeAlbumTitle = album?.label || "Collection";
   const photo = visiblePhotographs.find(item => item.src === album?.cover) || visiblePhotographs[0];
   if (typeof album?.description === "string" && album.description.trim()) {
     const description = document.createElement("div");
@@ -165,9 +172,19 @@ function openLightbox(event) {
   lightboxImage.alt = "";
   lightbox.classList.remove("is-closing");
   lightbox.showModal();
-  showLightboxPhoto(0);
+  showViewerTitle();
   document.body.classList.add("viewer-open");
   lightboxClose.focus({ preventScroll: true });
+}
+
+function showViewerTitle() {
+  activeIndex = -1;
+  viewerTitle.textContent = activeAlbumTitle;
+  viewerTitle.hidden = false;
+  lightboxImage.hidden = true;
+  setLoading(false);
+  preloadNeighbours();
+  if (document.activeElement === lightboxPrev) lightboxNext.focus({ preventScroll: true });
 }
 
 async function showLightboxPhoto(index) {
@@ -177,9 +194,11 @@ async function showLightboxPhoto(index) {
   setLoading(true);
   try {
     const image = await preparePhoto(photo);
-    if (id !== requestId || !lightbox.open) return;
+    if (id !== requestId || !lightbox.open || viewerClosing) return;
     lightboxImage.src = image.src;
     lightboxImage.alt = photo.alt || photo.title || "Photograph";
+    viewerTitle.hidden = true;
+    lightboxImage.hidden = false;
     activeIndex = index;
     setLoading(false);
     preloadNeighbours();
@@ -194,8 +213,9 @@ async function showLightboxPhoto(index) {
 function moveLightbox(direction) {
   if (loading || viewerClosing || !lightbox.open) return;
   const next = activeIndex + direction;
-  if (next < 0 || next >= visiblePhotographs.length) return;
-  showLightboxPhoto(next);
+  if (next < -1 || next >= visiblePhotographs.length) return;
+  if (next === -1) showViewerTitle();
+  else showLightboxPhoto(next);
 }
 
 function closeLightbox() {
@@ -223,7 +243,7 @@ lightbox.addEventListener("close", () => {
   preloaded.clear();
   setLoading(false);
   document.body.classList.remove("viewer-open");
-  activeIndex = 0;
+  activeIndex = -1;
   coverTrigger?.focus({ preventScroll: true });
 });
 lightboxClose.addEventListener("click", closeLightbox);
