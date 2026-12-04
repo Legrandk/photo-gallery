@@ -225,3 +225,12 @@ body.viewer-open { overflow: hidden; }
 .lightbox-arrow[aria-disabled="true"] { opacity: .4; cursor: default; }
 @keyframes viewer-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .lightbox-status.is-loading::before { animation: none; } }
+
+/* Editorial collection spread: photograph left, statement right. */
+.gallery.has-description { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 8vw, 150px); width: min(100%, 1120px); margin-inline: auto; }
+.gallery.has-description .photo-card { min-width: 0; }
+.gallery.has-description .collection-description { width: 100%; max-width: 420px; margin: 0; justify-self: center; }
+@media (max-width: 760px) {
+  .gallery.has-description { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .gallery.has-description .collection-description { max-width: 520px; }
+}

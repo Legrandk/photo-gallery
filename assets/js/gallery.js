@@ -99,6 +99,7 @@ function renderGallery(albumId) {
   activeIndex = 0;
   galleryRoot.querySelector(".photo-card")?.remove();
   galleryRoot.querySelector(".collection-description")?.remove();
+  galleryRoot.classList.remove("has-description");
   coverTrigger = null;
   emptyRoot.hidden = visiblePhotographs.length > 0;
   if (!visiblePhotographs.length) return;
@@ -109,6 +110,7 @@ function renderGallery(albumId) {
     description.className = "collection-description";
     description.textContent = album.description;
     galleryRoot.insertBefore(description, emptyRoot);
+    galleryRoot.classList.add("has-description");
   }
   const figure = document.createElement("figure");
   figure.className = "photo-card";
@@ -130,7 +132,7 @@ function renderGallery(albumId) {
   trigger.append(coverArt);
   trigger.addEventListener("click", openLightbox);
   figure.append(trigger);
-  galleryRoot.insertBefore(figure, emptyRoot);
+  galleryRoot.insertBefore(figure, galleryRoot.querySelector(".collection-description") || emptyRoot);
   coverTrigger = trigger;
 }
 
