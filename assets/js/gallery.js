@@ -155,12 +155,15 @@ function renderGallery(albumId) {
   coverTrigger = trigger;
 }
 
+let viewerClosing = false;
+
 function openLightbox(event) {
   if (!visiblePhotographs.length || lightbox.open) return;
   if (event?.currentTarget instanceof HTMLElement) coverTrigger = event.currentTarget;
   activeIndex = 0;
   lightboxImage.removeAttribute("src");
   lightboxImage.alt = "";
+  lightbox.classList.remove("is-closing");
   lightbox.showModal();
   showLightboxPhoto(0);
   document.body.classList.add("viewer-open");
@@ -189,13 +192,33 @@ async function showLightboxPhoto(index) {
 }
 
 function moveLightbox(direction) {
-  if (loading || !lightbox.open) return;
+  if (loading || viewerClosing || !lightbox.open) return;
   const next = activeIndex + direction;
   if (next < 0 || next >= visiblePhotographs.length) return;
   showLightboxPhoto(next);
 }
 
+function closeLightbox() {
+  if (!lightbox.open || viewerClosing) return;
+  viewerClosing = true;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    lightbox.close();
+    return;
+  }
+  lightbox.classList.add("is-closing");
+  const finish = () => {
+    if (lightbox.open && viewerClosing) lightbox.close();
+  };
+  window.setTimeout(finish, 500);
+}
+
+lightbox.addEventListener("cancel", event => {
+  event.preventDefault();
+  closeLightbox();
+});
 lightbox.addEventListener("close", () => {
+  viewerClosing = false;
+  lightbox.classList.remove("is-closing");
   requestId++;
   preloaded.clear();
   setLoading(false);
@@ -203,13 +226,13 @@ lightbox.addEventListener("close", () => {
   activeIndex = 0;
   coverTrigger?.focus({ preventScroll: true });
 });
-lightboxClose.addEventListener("click", () => lightbox.close());
+lightboxClose.addEventListener("click", closeLightbox);
 lightboxPrev.addEventListener("click", () => moveLightbox(-1));
 lightboxNext.addEventListener("click", () => moveLightbox(1));
 lightbox.addEventListener("click", event => {
   if (event.target !== lightbox) return;
   const rect = lightbox.getBoundingClientRect();
-  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) lightbox.close();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeLightbox();
 });
 lightbox.addEventListener("keydown", event => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;

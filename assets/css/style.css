@@ -263,3 +263,11 @@ body.viewer-open { overflow: hidden; }
   .lightbox .lightbox-prev { left: 12%; }
   .lightbox .lightbox-next { right: 12%; }
 }
+
+/* Fade the entire modal and its backdrop together. */
+.lightbox[open] { animation: viewer-fade-in 500ms ease both; }
+.lightbox[open]::backdrop { animation: viewer-fade-in 500ms ease both; }
+.lightbox[open].is-closing, .lightbox[open].is-closing::backdrop { animation: viewer-fade-out 500ms ease both; }
+@keyframes viewer-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes viewer-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lightbox[open], .lightbox[open]::backdrop, .lightbox[open].is-closing, .lightbox[open].is-closing::backdrop { animation: none; } }
