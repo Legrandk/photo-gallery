@@ -234,3 +234,13 @@ body.viewer-open { overflow: hidden; }
   .gallery.has-description { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .gallery.has-description .collection-description { max-width: 520px; }
 }
+
+/* Explicit placement, independent of DOM insertion order. */
+#gallery.has-description { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+#gallery.has-description > .photo-card { grid-column: 1; grid-row: 1; }
+#gallery.has-description > .collection-description { grid-column: 2; grid-row: 1; }
+#gallery > [hidden], .lightbox-status[hidden] { display: none; }
+@media (max-width: 760px) {
+  #gallery.has-description { grid-template-columns: minmax(0, 1fr); }
+  #gallery.has-description > .collection-description { grid-column: 1; grid-row: 2; }
+}
