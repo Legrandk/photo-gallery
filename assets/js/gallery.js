@@ -8,7 +8,11 @@ let photographs = [];
 let visiblePhotographs = [];
 let activeIndex = 0;
 
-document.querySelector("#year").textContent = new Date().getFullYear();
+const copyrightStartYear = 2026;
+const currentYear = new Date().getFullYear();
+document.querySelector("#year").textContent = currentYear > copyrightStartYear
+  ? `${copyrightStartYear}-${currentYear}`
+  : String(copyrightStartYear);
 
 async function loadGallery() {
   try {
