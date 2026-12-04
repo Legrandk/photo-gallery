@@ -3,6 +3,7 @@ const filtersRoot = document.querySelector("#album-filters");
 const emptyRoot = document.querySelector("#empty-state");
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = document.querySelector("#lightbox-image");
+let albums = [];
 let photographs = [];
 let visiblePhotographs = [];
 let activeIndex = 0;
@@ -15,7 +16,8 @@ async function loadGallery() {
     if (!response.ok) throw new Error("Could not load gallery data");
     const data = await response.json();
     photographs = Array.isArray(data.photographs) ? data.photographs : [];
-    renderFilters(data.albums || []);
+    albums = data.albums || [];
+    renderFilters(albums);
     if (data.albums?.length) renderGallery(data.albums[0].id);
   } catch (error) {
     console.error(error);
@@ -50,15 +52,64 @@ const lightboxPrev = document.querySelector("#lightbox-prev");
 const lightboxNext = document.querySelector("#lightbox-next");
 const lightboxClose = document.querySelector("#lightbox-close");
 let coverTrigger = null;
+const loadStatus = document.querySelector("#lightbox-status");
+let loading = false;
+let requestId = 0;
+const preloaded = new Map();
+
+function preparePhoto(photo) {
+  if (preloaded.has(photo.src)) return preloaded.get(photo.src);
+  const image = new Image();
+  const promise = new Promise((resolve, reject) => {
+    image.onload = async () => {
+      try { if (image.decode) await image.decode(); resolve(image); }
+      catch (error) { reject(error); }
+    };
+    image.onerror = reject;
+    image.src = photo.src;
+  });
+  preloaded.set(photo.src, promise);
+  promise.catch(() => { if (preloaded.get(photo.src) === promise) preloaded.delete(photo.src); });
+  return promise;
+}
+
+function setLoading(value, message = "") {
+  loading = value;
+  loadStatus.hidden = !value && !message;
+  loadStatus.classList.toggle("is-loading", value);
+  loadStatus.textContent = value ? "Loading…" : message;
+  lightboxImage.setAttribute("aria-busy", String(value));
+  lightboxPrev.setAttribute("aria-disabled", String(value || activeIndex === 0));
+  lightboxNext.setAttribute("aria-disabled", String(value || activeIndex === visiblePhotographs.length - 1));
+  lightboxPrev.disabled = activeIndex === 0;
+  lightboxNext.disabled = activeIndex === visiblePhotographs.length - 1;
+}
+
+function preloadNeighbours() {
+  const neighbours = [activeIndex - 1, activeIndex, activeIndex + 1]
+    .map(index => visiblePhotographs[index]).filter(Boolean);
+  for (const key of preloaded.keys()) {
+    if (!neighbours.some(photo => photo.src === key)) preloaded.delete(key);
+  }
+  for (const photo of neighbours) preparePhoto(photo).catch(() => {});
+}
 
 function renderGallery(albumId) {
   visiblePhotographs = photographs.filter(photo => photo.album === albumId);
   activeIndex = 0;
   galleryRoot.querySelector(".photo-card")?.remove();
+  galleryRoot.querySelector(".collection-description")?.remove();
   coverTrigger = null;
   emptyRoot.hidden = visiblePhotographs.length > 0;
   if (!visiblePhotographs.length) return;
-  const photo = visiblePhotographs[0];
+  const album = albums.find(item => item.id === albumId);
+  const photo = visiblePhotographs.find(item => item.src === album?.cover) || visiblePhotographs[0];
+  if (typeof album?.description === "string" && album.description.trim()) {
+    const description = document.createElement("p");
+    description.className = "collection-description";
+    description.textContent = album.description;
+    galleryRoot.insertBefore(description, emptyRoot);
+  }
   const figure = document.createElement("figure");
   figure.className = "photo-card";
   const image = document.createElement("img");
@@ -86,31 +137,46 @@ function renderGallery(albumId) {
 function openLightbox() {
   if (!visiblePhotographs.length || lightbox.open) return;
   activeIndex = 0;
-  showLightboxPhoto();
+  lightboxImage.removeAttribute("src");
+  lightboxImage.alt = "";
   lightbox.showModal();
+  showLightboxPhoto(0);
   document.body.classList.add("viewer-open");
   lightboxClose.focus({ preventScroll: true });
 }
 
-function showLightboxPhoto() {
-  const photo = visiblePhotographs[activeIndex];
-  if (!photo) return;
-  lightboxImage.src = photo.src;
-  lightboxImage.alt = photo.alt || photo.title || "Photograph";
-  lightboxPrev.disabled = activeIndex === 0;
-  lightboxNext.disabled = activeIndex === visiblePhotographs.length - 1;
-  if (document.activeElement === lightboxPrev && lightboxPrev.disabled) (lightboxNext.disabled ? lightboxClose : lightboxNext).focus({ preventScroll: true });
-  if (document.activeElement === lightboxNext && lightboxNext.disabled) (lightboxPrev.disabled ? lightboxClose : lightboxPrev).focus({ preventScroll: true });
+async function showLightboxPhoto(index) {
+  const photo = visiblePhotographs[index];
+  if (!photo || loading) return;
+  const id = ++requestId;
+  setLoading(true);
+  try {
+    const image = await preparePhoto(photo);
+    if (id !== requestId || !lightbox.open) return;
+    lightboxImage.src = image.src;
+    lightboxImage.alt = photo.alt || photo.title || "Photograph";
+    activeIndex = index;
+    setLoading(false);
+    preloadNeighbours();
+    if (document.activeElement === lightboxPrev && lightboxPrev.disabled) (lightboxNext.disabled ? lightboxClose : lightboxNext).focus({ preventScroll: true });
+    if (document.activeElement === lightboxNext && lightboxNext.disabled) (lightboxPrev.disabled ? lightboxClose : lightboxPrev).focus({ preventScroll: true });
+  } catch (error) {
+    if (id !== requestId || !lightbox.open) return;
+    setLoading(false, "Image could not be loaded. Please try again.");
+  }
 }
 
 function moveLightbox(direction) {
+  if (loading || !lightbox.open) return;
   const next = activeIndex + direction;
   if (next < 0 || next >= visiblePhotographs.length) return;
-  activeIndex = next;
-  showLightboxPhoto();
+  showLightboxPhoto(next);
 }
 
 lightbox.addEventListener("close", () => {
+  requestId++;
+  preloaded.clear();
+  setLoading(false);
   document.body.classList.remove("viewer-open");
   activeIndex = 0;
   coverTrigger?.focus({ preventScroll: true });

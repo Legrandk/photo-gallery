@@ -27,7 +27,18 @@ A minimal, responsive photography portfolio built with plain HTML, CSS and JavaS
 
 Available collection IDs: `urban` and `nebraska`.
 
-The portfolio shows the first photograph of the selected collection as its cover, without navigation controls. Opening the cover launches the collection viewer at its first photograph. Navigate with arrows, keyboard or horizontal swipe on touch screens. The sequence stops at either end; closing returns to the cover. All photographs retain their natural aspect ratio. Only the cover has a subtle hover enlargement on fine-pointer devices with motion enabled. Use descriptive filenames and WebP where practical.
+Each album can optionally specify a `cover` matching the exact `src` of a photograph in that album, and a `description` displayed above the cover. Without a matching cover, the first photograph is used. For example:
+
+```json
+{
+  "id": "urban",
+  "label": "THE WHITE RABBIT",
+  "cover": "assets/images/hippo.jpg",
+  "description": "Your collection statement."
+}
+```
+
+The cover does not change the sequence order. Opening the cover launches the collection viewer at its first photograph. Navigate with arrows, keyboard or horizontal swipe on touch screens. A loading indicator appears while a photograph is prepared; navigation is temporarily locked and adjacent images are preloaded. The sequence stops at either end; closing returns to the cover. All photographs retain their natural aspect ratio. Only the cover has a subtle hover enlargement on fine-pointer devices with motion enabled. Use descriptive filenames and WebP where practical.
 
 ## Run locally
 

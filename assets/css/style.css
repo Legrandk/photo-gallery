@@ -217,3 +217,11 @@ body.viewer-open { overflow: hidden; }
 .contact-actions .submit-button { flex: 0 0 auto; align-self: flex-start; }
 .contact-actions .captcha-field { flex: 0 0 auto; max-width: 100%; }
 @media (max-width: 420px) { .contact-actions { flex-direction: column; gap: 14px; } }
+
+/* Optional collection statement and immediate viewer feedback. */
+.collection-description { max-width: 620px; margin: 0 auto clamp(24px, 4vw, 48px); color: var(--muted); font-size: 14px; line-height: 1.85; white-space: pre-line; text-align: left; }
+.lightbox-status { position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: rgb(23 23 21 / .88); color: white; font-size: 13px; text-align: center; pointer-events: none; }
+.lightbox-status.is-loading::before { content: ""; width: 18px; height: 18px; flex-shrink: 0; border: 2px solid rgb(255 255 255 / .35); border-top-color: white; border-radius: 50%; animation: viewer-spin .8s linear infinite; }
+.lightbox-arrow[aria-disabled="true"] { opacity: .4; cursor: default; }
+@keyframes viewer-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lightbox-status.is-loading::before { animation: none; } }
