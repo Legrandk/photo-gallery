@@ -248,3 +248,7 @@ body.viewer-open { overflow: hidden; }
 /* Collection title belongs to the editorial statement, not just navigation. */
 .collection-description .collection-title { font-family: "Playfair Display", Georgia, serif; font-size: clamp(24px, 2.5vw, 36px); font-weight: 400; line-height: 1.2; text-align: center; color: var(--ink, #171715); margin: 0 0 28px; }
 .collection-description > p { margin: 0; }
+
+/* Justified editorial statement on desktop, natural alignment on mobile. */
+.collection-description > p { text-align: justify; text-align-last: left; hyphens: auto; }
+@media (max-width: 760px) { .collection-description > p { text-align: left; hyphens: manual; } }
