@@ -110,9 +110,14 @@ function renderGallery(albumId) {
   const album = albums.find(item => item.id === albumId);
   const photo = visiblePhotographs.find(item => item.src === album?.cover) || visiblePhotographs[0];
   if (typeof album?.description === "string" && album.description.trim()) {
-    const description = document.createElement("p");
+    const description = document.createElement("div");
     description.className = "collection-description";
-    description.textContent = album.description;
+    const title = document.createElement("h3");
+    title.className = "collection-title";
+    title.textContent = album.label;
+    const statement = document.createElement("p");
+    statement.textContent = album.description;
+    description.append(title, statement);
     galleryRoot.insertBefore(description, emptyRoot);
     galleryRoot.classList.add("has-description");
   }
