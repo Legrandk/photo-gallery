@@ -252,3 +252,8 @@ body.viewer-open { overflow: hidden; }
 /* Justified editorial statement on desktop, natural alignment on mobile. */
 .collection-description > p { text-align: justify; text-align-last: left; hyphens: auto; }
 @media (max-width: 760px) { .collection-description > p { text-align: left; hyphens: manual; } }
+
+/* A visible, keyboard-accessible invitation to enter the series. */
+.collection-description .collection-explore { display: block; margin: 28px auto 0; padding: 8px 0 7px; border: 0; border-bottom: 1px solid var(--ink); background: transparent; color: var(--ink); font-family: inherit; cursor: pointer; white-space: normal; }
+.collection-explore:hover { opacity: .7; }
+.collection-explore:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }

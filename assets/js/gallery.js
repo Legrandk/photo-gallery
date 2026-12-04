@@ -117,7 +117,17 @@ function renderGallery(albumId) {
     title.textContent = album.label;
     const statement = document.createElement("p");
     statement.textContent = album.description;
-    description.append(title, statement);
+    const explore = document.createElement("button");
+    explore.type = "button";
+    explore.className = "text-link collection-explore";
+    explore.textContent = "EXPLORE THE SERIES";
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+    explore.append(arrow);
+    explore.setAttribute("aria-haspopup", "dialog");
+    explore.addEventListener("click", openLightbox);
+    description.append(title, statement, explore);
     galleryRoot.insertBefore(description, emptyRoot);
     galleryRoot.classList.add("has-description");
   }
@@ -145,8 +155,9 @@ function renderGallery(albumId) {
   coverTrigger = trigger;
 }
 
-function openLightbox() {
+function openLightbox(event) {
   if (!visiblePhotographs.length || lightbox.open) return;
+  if (event?.currentTarget instanceof HTMLElement) coverTrigger = event.currentTarget;
   activeIndex = 0;
   lightboxImage.removeAttribute("src");
   lightboxImage.alt = "";
