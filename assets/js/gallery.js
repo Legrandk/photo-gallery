@@ -297,8 +297,24 @@ const contactForm = document.querySelector("#contact-form");
 const formStatus = document.querySelector("#form-status");
 const submitButton = contactForm.querySelector('button[type="submit"]');
 const captchaField = contactForm.querySelector(".captcha-field");
+let captchaScriptPromise;
 function revealCaptcha() {
   captchaField.hidden = false;
+  if (!captchaScriptPromise) {
+    captchaScriptPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://web3forms.com/client/script.js";
+      script.async = true;
+      script.onload = resolve;
+      script.onerror = () => {
+        script.remove();
+        captchaScriptPromise = undefined;
+        reject(new Error("Security check unavailable"));
+      };
+      document.body.append(script);
+    });
+  }
+  return captchaScriptPromise;
 }
 let sending = false;
 contactForm.addEventListener("submit", async event => {
@@ -306,8 +322,12 @@ contactForm.addEventListener("submit", async event => {
   if (sending) return;
   const data = new FormData(contactForm);
   if (!String(data.get("h-captcha-response") || "").trim()) {
-    revealCaptcha();
     formStatus.textContent = "Please complete the security check before sending.";
+    try {
+      await revealCaptcha();
+    } catch (_) {
+      formStatus.textContent = "Security check unavailable. Please try again or contact me on Instagram.";
+    }
     return;
   }
   if (data.has("botcheck")) {
