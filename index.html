@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20">
-  <script src="assets/js/gallery.js?v=15" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=21">
+  <script src="assets/js/gallery.js?v=16" defer></script>
 </head>
 <body id="top">
   <div class="page-frame">
@@ -127,7 +127,8 @@
 
     </div>
   </dialog>
-  <dialog class="privacy-dialog contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
+  <div class="contact-overlay" id="contact-overlay" hidden>
+  <div class="privacy-dialog contact-dialog" id="contact-dialog" role="dialog" aria-modal="true" aria-labelledby="contact-dialog-title">
     <div class="privacy-content contact-dialog-content">
       <h2 id="contact-dialog-title" tabindex="-1">Security check.</h2>
       <p id="contact-dialog-status" role="status" aria-live="polite"></p>
@@ -138,6 +139,7 @@
         <button class="submit-button" id="contact-dismiss" type="button">Cancel</button>
       </div>
     </div>
-  </dialog>
+  </div>
+  </div>
 </body>
 </html>

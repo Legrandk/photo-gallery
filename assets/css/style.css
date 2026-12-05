@@ -297,3 +297,10 @@ body.privacy-open { overflow: hidden; }
 .contact-dialog [hidden] { display: none !important; }
 .contact-spinner { width: 28px; height: 28px; border: 2px solid var(--line); border-top-color: var(--ink); border-radius: 50%; margin: 20px auto; animation: viewer-spin .8s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .contact-spinner { animation: none; } }
+
+/* Keep the contact overlay below hCaptcha's independently mounted challenge. */
+.contact-overlay { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / .65); animation: viewer-fade-in 500ms ease both; }
+.contact-overlay[hidden] { display: none; }
+.contact-overlay .contact-dialog { position: relative; display: flex; flex-direction: column; margin: 0; }
+.contact-overlay.is-closing { animation: viewer-fade-out 500ms ease both; }
+@media (prefers-reduced-motion: reduce) { .contact-overlay, .contact-overlay.is-closing { animation: none; } }

@@ -297,6 +297,8 @@ const contactForm = document.querySelector("#contact-form");
 const formStatus = document.querySelector("#form-status");
 const submitButton = contactForm.querySelector('button[type="submit"]');
 const contactDialog = document.querySelector("#contact-dialog");
+const contactOverlay = document.querySelector("#contact-overlay");
+const contactPage = document.querySelector(".page-frame");
 const contactTitle = document.querySelector("#contact-dialog-title");
 const contactStatus = document.querySelector("#contact-dialog-status");
 const captchaHost = document.querySelector("#contact-captcha");
@@ -351,7 +353,7 @@ async function beginVerification() {
   setContactState("loading", "Loading the security check…");
   try {
     const api = await loadCaptcha();
-    if (id !== attempt || contactClosing || !contactDialog.open) return;
+    if (id !== attempt || contactClosing || contactOverlay.hidden) return;
     setContactState("verify", "Please complete the security check to send your message.");
     widgetId = api.render(captchaHost, {
       sitekey: "50b2fe65-b00b-4b9e-ad62-3ba471098be2",
@@ -388,26 +390,27 @@ async function sendContact(token) {
   }
 }
 function closeContact() {
-  if (!contactDialog.open || contactClosing || contactState === "sending") return;
+  if (!!contactOverlay.hidden || contactClosing || contactState === "sending") return;
   contactClosing = true;
   ++attempt;
   clearCaptcha();
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) contactDialog.close();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) finishContactClose();
   else {
-    contactDialog.classList.add("is-closing");
-    setTimeout(() => contactDialog.close(), 500);
+    contactOverlay.classList.add("is-closing");
+    setTimeout(() => finishContactClose(), 500);
   }
 }
 contactForm.addEventListener("submit", event => {
   event.preventDefault();
-  if (contactDialog.open || contactClosing) return;
+  if (!contactOverlay.hidden || contactClosing) return;
   const data = new FormData(contactForm);
   if (data.has("botcheck") || !String(data.get("name") || "").trim() || !String(data.get("message") || "").trim()) {
     formStatus.textContent = "Please check your name and message.";
     return;
   }
   formStatus.textContent = "";
-  contactDialog.showModal();
+  contactOverlay.hidden = false;
+  contactPage.inert = true;
   document.body.classList.add("privacy-open");
   submitButton.disabled = true;
   beginVerification();
@@ -415,22 +418,22 @@ contactForm.addEventListener("submit", event => {
 });
 retryButton.addEventListener("click", beginVerification);
 dismissButton.addEventListener("click", closeContact);
-contactDialog.addEventListener("cancel", event => { event.preventDefault(); closeContact(); });
-contactDialog.addEventListener("click", event => {
-  if (event.target !== contactDialog) return;
-  const r = contactDialog.getBoundingClientRect();
-  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeContact();
+document.addEventListener("keydown", event => {
+  if (!contactOverlay.hidden && event.key === "Escape" && contactOverlay.contains(document.activeElement)) { event.preventDefault(); closeContact(); }
 });
-contactDialog.addEventListener("close", () => {
+contactOverlay.addEventListener("click", event => { if (event.target === contactOverlay) closeContact(); });
+function finishContactClose() {
+  contactOverlay.hidden = true;
+  contactPage.inert = false;
   ++attempt;
   clearCaptcha();
   contactClosing = false;
   contactState = "idle";
-  contactDialog.classList.remove("is-closing");
+  contactOverlay.classList.remove("is-closing");
   document.body.classList.remove("privacy-open");
   submitButton.disabled = false;
   submitButton.focus({ preventScroll: true });
-});
+}
 
 const privacyDialog = document.querySelector("#privacy-dialog");
 const privacyTrigger = document.querySelector("#privacy-trigger");
