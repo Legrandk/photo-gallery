@@ -285,3 +285,5 @@ body.viewer-open { overflow: hidden; }
 body.privacy-open { overflow: hidden; }
 @media (max-width: 760px) { .privacy-content { padding: 0 24px 28px; } }
 @media (prefers-reduced-motion: reduce) { .privacy-dialog[open], .privacy-dialog::backdrop, .privacy-dialog.is-closing, .privacy-dialog.is-closing::backdrop { animation: none; } }
+
+.contact-form .contact-privacy { margin-top: 0; }
