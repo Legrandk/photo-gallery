@@ -77,9 +77,9 @@ h1 span { display: inline-block; padding-left: clamp(22px, 3vw, 54px); }
   .about-copy .eyebrow { margin-top: 0; font-size: 9px; }
   h1 { margin-bottom: 28px; font-size: clamp(58px, 13vw, 90px); }
   h1 span { padding-left: 20px; }
-  .bio-copy { margin-left: 0; font-size: 13px; }
-  .about-portfolio-link { margin-left: 0; }
-  .social-links { margin-top: 42px; padding-top: 0; }
+  .bio-copy { margin: 0; font-size: 13px; }
+  .bio-copy p:last-child { margin-bottom: 0; }
+  .about-portfolio-link, .social-links, .section-index { display: none; }
   .portrait-placeholder { min-height: 440px; max-height: 560px; }
   .portfolio-section { padding-top: 65px; }
   .section-heading { align-items: flex-start; flex-direction: column; padding: 0 2% 32px; }
