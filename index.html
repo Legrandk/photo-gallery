@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=19">
-  <script src="assets/js/gallery.js?v=14" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20">
+  <script src="assets/js/gallery.js?v=15" defer></script>
 </head>
 <body id="top">
   <div class="page-frame">
@@ -89,7 +89,7 @@
           <label class="message-field">Message<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
           <div class="contact-actions">
             <button type="submit" class="submit-button">Send message</button>
-            <div class="captcha-field" hidden><div class="h-captcha" data-captcha="true" data-size="compact"></div></div>
+
           </div>
           <p class="contact-privacy">Form submissions are processed by <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a>.</p>
           <p id="form-status" role="status" aria-live="polite"></p>
@@ -125,6 +125,18 @@
 <h3>Privacy enquiries</h3>
 <p>You can contact the portfolio operator through the <a href="#contacts" data-privacy-contact>contact form</a> to ask about your personal data or exercise applicable data protection rights.</p>
 
+    </div>
+  </dialog>
+  <dialog class="privacy-dialog contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
+    <div class="privacy-content contact-dialog-content">
+      <h2 id="contact-dialog-title" tabindex="-1">Security check.</h2>
+      <p id="contact-dialog-status" role="status" aria-live="polite"></p>
+      <div id="contact-captcha"></div>
+      <div class="contact-spinner" hidden aria-hidden="true"></div>
+      <div class="contact-dialog-actions">
+        <button class="submit-button" id="contact-retry" type="button" hidden>Retry</button>
+        <button class="submit-button" id="contact-dismiss" type="button">Cancel</button>
+      </div>
     </div>
   </dialog>
 </body>

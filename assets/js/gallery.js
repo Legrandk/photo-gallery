@@ -296,77 +296,140 @@ loadGallery();
 const contactForm = document.querySelector("#contact-form");
 const formStatus = document.querySelector("#form-status");
 const submitButton = contactForm.querySelector('button[type="submit"]');
-const captchaField = contactForm.querySelector(".captcha-field");
-let captchaScriptPromise;
-function revealCaptcha() {
-  captchaField.hidden = false;
-  if (!captchaScriptPromise) {
-    captchaScriptPromise = new Promise((resolve, reject) => {
+const contactDialog = document.querySelector("#contact-dialog");
+const contactTitle = document.querySelector("#contact-dialog-title");
+const contactStatus = document.querySelector("#contact-dialog-status");
+const captchaHost = document.querySelector("#contact-captcha");
+const retryButton = document.querySelector("#contact-retry");
+const dismissButton = document.querySelector("#contact-dismiss");
+const spinner = contactDialog.querySelector(".contact-spinner");
+let contactState = "idle", contactClosing = false, attempt = 0, widgetId = null, captchaReady;
+
+function loadCaptcha() {
+  if (!captchaReady) {
+    captchaReady = new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = "https://web3forms.com/client/script.js";
-      script.async = true;
-      script.onload = resolve;
-      script.onerror = () => {
+      const timeout = setTimeout(fail, 20000);
+      function fail() {
+        clearTimeout(timeout);
         script.remove();
-        captchaScriptPromise = undefined;
+        captchaReady = undefined;
         reject(new Error("Security check unavailable"));
-      };
-      document.body.append(script);
+      }
+      window.portfolioCaptchaReady = () => { clearTimeout(timeout); resolve(window.hcaptcha); };
+      script.src = "https://js.hcaptcha.com/1/api.js?render=explicit&recaptchacompat=off&onload=portfolioCaptchaReady";
+      script.async = true;
+      script.onerror = fail;
+      document.head.append(script);
     });
   }
-  return captchaScriptPromise;
+  return captchaReady;
 }
-let sending = false;
-contactForm.addEventListener("submit", async event => {
-  event.preventDefault();
-  if (sending) return;
-  const data = new FormData(contactForm);
-  if (!String(data.get("h-captcha-response") || "").trim()) {
-    formStatus.textContent = "Please complete the security check before sending.";
-    try {
-      await revealCaptcha();
-    } catch (_) {
-      formStatus.textContent = "Security check unavailable. Please try again or contact me on Instagram.";
-    }
-    return;
+function setContactState(state, message) {
+  contactState = state;
+  contactTitle.textContent = ({ loading: "Security check.", verify: "Security check.", sending: "Sending your message…", success: "Thank you.", error: "Something went wrong." })[state];
+  contactStatus.textContent = message;
+  captchaHost.hidden = state !== "verify";
+  spinner.hidden = state !== "loading" && state !== "sending";
+  retryButton.hidden = state !== "error";
+  dismissButton.hidden = state === "sending";
+  dismissButton.textContent = state === "success" || state === "error" ? "Close" : "Cancel";
+  contactDialog.setAttribute("aria-busy", String(state === "sending"));
+  if (state === "success") dismissButton.focus();
+  if (state === "error") retryButton.focus();
+}
+function clearCaptcha() {
+  if (widgetId !== null) {
+    try { window.hcaptcha.remove(widgetId); } catch (_) {}
+    widgetId = null;
   }
-  if (data.has("botcheck")) {
-    formStatus.textContent = "Unable to submit. Please try again.";
-    return;
-  }
-  if (!String(data.get("name") || "").trim() || !String(data.get("message") || "").trim()) {
-    formStatus.textContent = "Please enter your name and message.";
-    return;
-  }
-  sending = true;
-  submitButton.disabled = true;
-  submitButton.textContent = "Sending…";
-  formStatus.textContent = "";
+  captchaHost.replaceChildren();
+}
+async function beginVerification() {
+  const id = ++attempt;
+  clearCaptcha();
+  setContactState("loading", "Loading the security check…");
   try {
-    const response = await fetch(contactForm.action, {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body: data,
-      credentials: "omit"
+    const api = await loadCaptcha();
+    if (id !== attempt || contactClosing || !contactDialog.open) return;
+    setContactState("verify", "Please complete the security check to send your message.");
+    widgetId = api.render(captchaHost, {
+      sitekey: "50b2fe65-b00b-4b9e-ad62-3ba471098be2",
+      size: "compact",
+      callback: token => { if (id === attempt) sendContact(token); },
+      "error-callback": () => { if (id === attempt && contactState === "verify") setContactState("error", "The security check failed. Please try again."); },
+      "expired-callback": () => { if (id === attempt && contactState === "verify") setContactState("error", "The security check expired. Please try again."); }
     });
+  } catch (_) {
+    if (id === attempt && !contactClosing) setContactState("error", "The security check is unavailable. Please try again.");
+  }
+}
+async function sendContact(token) {
+  if (contactState !== "verify" || contactClosing || !token) return;
+  setContactState("sending", "Please wait a moment.");
+  const data = new FormData(contactForm);
+  data.set("h-captcha-response", token);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 25000);
+  try {
+    const response = await fetch(contactForm.action, { method: "POST", headers: { Accept: "application/json" }, body: data, credentials: "omit", signal: controller.signal });
     const result = await response.json();
     if (response.ok && result.success === true) {
-      formStatus.textContent = "Thank you. Your message has been sent.";
       contactForm.reset();
-      captchaField.hidden = true;
+      setContactState("success", "Your message has been sent successfully.");
     } else {
-      formStatus.textContent = response.status === 429
-        ? "Too many requests. Please try again later."
-        : "Your message could not be sent. Please try again or contact me on Instagram.";
+      setContactState("error", response.status === 429 ? "Too many requests. Please try again later." : "Your message could not be sent. Please try again.");
     }
-  } catch (error) {
-    formStatus.textContent = "Delivery could not be confirmed. Please check your connection or contact me on Instagram.";
+  } catch (_) {
+    setContactState("error", "Delivery could not be confirmed. Retrying may send a duplicate message.");
   } finally {
-    try { window.hcaptcha?.reset(); } catch (_) {}
-    sending = false;
-    submitButton.disabled = false;
-    submitButton.textContent = "Send message";
+    clearTimeout(timeout);
+    clearCaptcha();
   }
+}
+function closeContact() {
+  if (!contactDialog.open || contactClosing || contactState === "sending") return;
+  contactClosing = true;
+  ++attempt;
+  clearCaptcha();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) contactDialog.close();
+  else {
+    contactDialog.classList.add("is-closing");
+    setTimeout(() => contactDialog.close(), 500);
+  }
+}
+contactForm.addEventListener("submit", event => {
+  event.preventDefault();
+  if (contactDialog.open || contactClosing) return;
+  const data = new FormData(contactForm);
+  if (data.has("botcheck") || !String(data.get("name") || "").trim() || !String(data.get("message") || "").trim()) {
+    formStatus.textContent = "Please check your name and message.";
+    return;
+  }
+  formStatus.textContent = "";
+  contactDialog.showModal();
+  document.body.classList.add("privacy-open");
+  submitButton.disabled = true;
+  beginVerification();
+  contactTitle.focus();
+});
+retryButton.addEventListener("click", beginVerification);
+dismissButton.addEventListener("click", closeContact);
+contactDialog.addEventListener("cancel", event => { event.preventDefault(); closeContact(); });
+contactDialog.addEventListener("click", event => {
+  if (event.target !== contactDialog) return;
+  const r = contactDialog.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeContact();
+});
+contactDialog.addEventListener("close", () => {
+  ++attempt;
+  clearCaptcha();
+  contactClosing = false;
+  contactState = "idle";
+  contactDialog.classList.remove("is-closing");
+  document.body.classList.remove("privacy-open");
+  submitButton.disabled = false;
+  submitButton.focus({ preventScroll: true });
 });
 
 const privacyDialog = document.querySelector("#privacy-dialog");

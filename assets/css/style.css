@@ -287,3 +287,13 @@ body.privacy-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .privacy-dialog[open], .privacy-dialog::backdrop, .privacy-dialog.is-closing, .privacy-dialog.is-closing::backdrop { animation: none; } }
 
 .contact-form .contact-privacy { margin-top: 0; }
+
+.contact-dialog { width: min(480px, calc(100vw - 32px)); }
+.contact-dialog-content { padding: 44px 28px; text-align: center; }
+.contact-dialog-content h2 { font-size: clamp(30px, 5vw, 40px); }
+.contact-dialog-content p { margin-bottom: 24px; }
+#contact-captcha { display: flex; justify-content: center; margin-bottom: 24px; }
+.contact-dialog-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.contact-dialog [hidden] { display: none !important; }
+.contact-spinner { width: 28px; height: 28px; border: 2px solid var(--line); border-top-color: var(--ink); border-radius: 50%; margin: 20px auto; animation: viewer-spin .8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .contact-spinner { animation: none; } }
