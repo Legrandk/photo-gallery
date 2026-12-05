@@ -368,3 +368,44 @@ contactForm.addEventListener("submit", async event => {
     submitButton.textContent = "Send message";
   }
 });
+
+const privacyDialog = document.querySelector("#privacy-dialog");
+const privacyTrigger = document.querySelector("#privacy-trigger");
+let privacyClosing = false;
+let privacyContact = false;
+privacyTrigger.addEventListener("click", () => {
+  privacyContact = false;
+  privacyDialog.showModal();
+  document.body.classList.add("privacy-open");
+});
+function closePrivacy() {
+  if (!privacyDialog.open || privacyClosing) return;
+  privacyClosing = true;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    privacyDialog.close();
+  } else {
+    privacyDialog.classList.add("is-closing");
+    window.setTimeout(() => privacyDialog.close(), 500);
+  }
+}
+privacyDialog.querySelector(".privacy-close").addEventListener("click", closePrivacy);
+privacyDialog.addEventListener("cancel", event => { event.preventDefault(); closePrivacy(); });
+privacyDialog.addEventListener("click", event => {
+  if (event.target !== privacyDialog) return;
+  const r = privacyDialog.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closePrivacy();
+});
+privacyDialog.querySelector("[data-privacy-contact]").addEventListener("click", event => {
+  event.preventDefault();
+  privacyContact = true;
+  closePrivacy();
+});
+privacyDialog.addEventListener("close", () => {
+  privacyClosing = false;
+  privacyDialog.classList.remove("is-closing");
+  document.body.classList.remove("privacy-open");
+  if (privacyContact) {
+    document.querySelector("#contacts").scrollIntoView();
+    contactForm.querySelector('[name="name"]').focus({ preventScroll: true });
+  } else privacyTrigger.focus({ preventScroll: true });
+});

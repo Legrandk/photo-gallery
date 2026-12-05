@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=17">
-  <script src="assets/js/gallery.js?v=13" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=18">
+  <script src="assets/js/gallery.js?v=14" defer></script>
 </head>
 <body>
   <div class="page-frame">
@@ -97,7 +97,7 @@
       </div>
       <div class="footer-bottom">
         <span>ALL PHOTOGRAPHS © <span id="year">2026</span> ALEXANDER HAUNDIA</span>
-        <a href="privacy.html">Privacy Policy</a>
+        <button class="privacy-trigger" id="privacy-trigger" type="button" aria-haspopup="dialog">Privacy Policy</button>
         <a href="#about">BACK TO TOP ↑</a>
       </div>
     </footer>
@@ -112,6 +112,20 @@
       <span id="lightbox-status" class="lightbox-status" role="status" hidden></span>
     </figure>
     <button class="lightbox-arrow lightbox-next" id="lightbox-next" type="button" aria-label="Next page">→</button>
+  </dialog>
+  <dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+    <button class="privacy-close" type="button" aria-label="Close privacy policy" autofocus>×</button>
+    <div class="privacy-content">
+      <h2 id="privacy-title">Privacy Policy</h2>
+<p>This photography portfolio is operated by Alexander Haundia.</p>
+<h3>Contact enquiries</h3>
+<p>If you use the contact form, your name, email address and message are processed to respond to your enquiry. Submissions are handled by <a href="https://web3forms.com/privacy">Web3Forms</a>. The form uses <a href="https://www.hcaptcha.com/privacy">hCaptcha</a> to prevent abuse when you attempt to submit it.</p>
+<h3>External services</h3>
+<p>The website is hosted on GitHub Pages, photographs are served by Cloudinary, and fonts are currently served by Google Fonts. These services may receive technical connection information such as your IP address. Instagram is an external link.</p>
+<h3>Privacy enquiries</h3>
+<p>You can contact the portfolio operator through the <a href="#contacts" data-privacy-contact>contact form</a> to ask about your personal data or exercise applicable data protection rights.</p>
+
+    </div>
   </dialog>
 </body>
 </html>
