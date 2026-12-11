@@ -19,3 +19,7 @@ Edit `seo.json` for the English title, description, canonical URL, social previe
 GitHub Actions builds on pull requests targeting main and pushes to main; only main deploys. Before merging, set Settings > Pages > Build and deployment > Source to GitHub Actions and verify the existing custom domain and HTTPS remain configured. The generated artifact retains CNAME and .nojekyll. No production settings are changed by the feature branch.
 
 Contact uses Web3Forms and hCaptcha; verify delivery on the deployed site. The form access key is a public identifier.
+
+## Transitional branch publishing
+
+The checked-in root index.html, robots.txt and sitemap.xml are generated snapshots for compatibility with the previous branch-based Pages deployment. The Actions build uses index.html.tpl and seo.json as its sources of truth and publishes only _site. Remove the transitional snapshots once Actions deployment is verified. Do not edit the snapshots as SEO configuration.
