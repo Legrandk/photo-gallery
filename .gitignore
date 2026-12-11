@@ -1,1 +1,5 @@
 .DS_Store
+
+_site/
+data/gallery.json
+__pycache__/

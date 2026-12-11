@@ -1,11 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="__SEO_LANGUAGE__">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e1dfdc">
-  <meta name="description" content="Photography and visual stories by Alexander Haundia.">
-  <title>Alexander Haundia — Photographer</title>
+  <!-- SEO_HEAD -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
@@ -68,7 +67,7 @@
       <div>
         <p class="eyebrow">GET IN TOUCH</p>
         <h2>Let's <em>connect.</em></h2>
-        <p class="contact-note">For enquiries and collaborations.</p>
+        <p class="contact-note">__SEO_CONTACT__</p>
         <a class="instagram-link" href="https://instagram.com/alexander_haundia" target="_blank" rel="noopener noreferrer" aria-label="Instagram — Alexander Haundia (opens in a new tab)">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <rect x="3" y="3" width="18" height="18" rx="5"/>

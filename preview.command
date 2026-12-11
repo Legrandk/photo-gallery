@@ -13,9 +13,12 @@ if ! command -v python3 >/dev/null 2>&1; then
   exit 1
 fi
 
+python3 scripts/build.py || exit 1
+python3 scripts/test_build.py || exit 1
+
 echo "Starting the gallery preview at ${URL}"
 echo "Keep this Terminal window open while viewing the gallery."
 echo "To stop the server, press Control+C."
 
 (open "$URL" >/dev/null 2>&1 || true)
-python3 -m http.server "$PORT"
+python3 -m http.server "$PORT" --directory _site
