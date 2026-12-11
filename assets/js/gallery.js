@@ -18,9 +18,27 @@ document.querySelector("#year").textContent = currentYear > copyrightStartYear
 
 async function loadGallery() {
   try {
-    const response = await fetch("data/gallery.json");
-    if (!response.ok) throw new Error("Could not load gallery data");
-    const data = await response.json();
+    const url = new URL("https://res.cloudinary.com/ax3bapvh/raw/upload/gallery.json");
+    url.searchParams.set("_c", Date.now().toString(36) + "-" + Math.random().toString(36).slice(2));
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    let data;
+    try {
+      const response = await fetch(url.href, { cache: "no-store", credentials: "omit", signal: controller.signal });
+      if (!response.ok) throw new Error("Could not load gallery data: " + response.status);
+      data = await response.json();
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (!Array.isArray(data?.albums) || !Array.isArray(data?.photographs)) throw new Error("Invalid gallery catalogue");
+    const ids = new Set();
+    for (const album of data.albums) {
+      if (!album || typeof album.id !== "string" || !album.id || ids.has(album.id) || typeof album.label !== "string") throw new Error("Invalid album");
+      ids.add(album.id);
+    }
+    for (const photo of data.photographs) {
+      if (!photo || !ids.has(photo.album) || typeof photo.src !== "string" || new URL(photo.src).protocol !== "https:") throw new Error("Invalid photograph");
+    }
     photographs = Array.isArray(data.photographs) ? data.photographs : [];
     albums = data.albums || [];
     renderFilters(albums);
