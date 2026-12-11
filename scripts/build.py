@@ -85,7 +85,7 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(ROOT / "assets", OUT / "assets")
-    for name in ("CNAME", ".nojekyll"):
+    for name in ("CNAME", ".nojekyll", "favicon.ico"):
         shutil.copy2(ROOT / name, OUT / name)
     (OUT / "index.html").write_text(html, encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + canonical + "sitemap.xml\n", encoding="utf-8")

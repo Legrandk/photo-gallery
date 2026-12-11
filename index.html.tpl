@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="__SEO_LANGUAGE__">
 <head>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e1dfdc">

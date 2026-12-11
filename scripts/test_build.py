@@ -54,4 +54,7 @@ js = (out / "assets/js/gallery.js").read_text()
 assert 'url.searchParams.set("_c"' in js and 'cache: "no-store"' in js
 assert "raw/upload/gallery.json" in js
 assert not (out / "data/gallery.json").exists()
+assert '<link rel="icon" href="/favicon.ico" type="image/x-icon">' in html
+assert (out / "favicon.ico").read_bytes() == (root / "favicon.ico").read_bytes()
+assert (out / "favicon.ico").read_bytes()[:6] == bytes([0, 0, 1, 0, 3, 0])
 print("SEO and catalogue smoke checks passed")
