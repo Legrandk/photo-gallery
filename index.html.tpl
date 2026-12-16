@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=22">
+  <link rel="stylesheet" href="assets/css/style.css?v=23">
   <script src="assets/js/gallery.js?v=17" defer></script>
 </head>
 <body id="top">
@@ -30,12 +30,7 @@
       </div>
 
       <section class="portfolio-section" id="portfolio" aria-labelledby="portfolio-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">PHOTOGRAPHIC COLLECTIONS</p>
-            <h2 id="portfolio-title">Selected <em>work.</em></h2>
-          </div>
-        </div>
+        <h2 id="portfolio-title" class="visually-hidden">Selected work.</h2>
 
         <nav class="filters" aria-label="Filter photographs">
           <div class="filter-list" id="album-filters">
