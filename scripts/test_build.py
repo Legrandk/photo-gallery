@@ -58,3 +58,11 @@ assert '<link rel="icon" href="/favicon.ico" type="image/x-icon">' in html
 assert (out / "favicon.ico").read_bytes() == (root / "favicon.ico").read_bytes()
 assert (out / "favicon.ico").read_bytes()[:6] == bytes([0, 0, 1, 0, 3, 0])
 print("SEO and catalogue smoke checks passed")
+
+# Portfolio precedes the biography, with a single primary page heading.
+for document in (html, (root / "index.html").read_text(encoding="utf-8")):
+    assert document.index('id="page-title"') < document.index('id="portfolio"') < document.index('id="about"') < document.index('id="contacts"')
+    assert document.count("<h1 ") == 1
+    assert 'aria-current="location" href="#portfolio"' in document
+    assert 'id="about-title"' in document
+print("Portfolio-first layout checks passed")
