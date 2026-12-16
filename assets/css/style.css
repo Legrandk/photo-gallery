@@ -330,3 +330,11 @@ body.privacy-open { overflow: hidden; }
 /* Keep the portfolio heading accessible without a redundant visual title block. */
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 .portfolio-section { border-top: 0; padding-top: 0; }
+
+/* Match the editorial frame while preserving the original photographs in the viewer. */
+.gallery .cover-art img { border-radius: 10px; }
+.gallery .cover-art::after { border-radius: 12px; }
+@media (max-width: 760px) {
+  .gallery .cover-art img { border-radius: 8px; }
+  .gallery .cover-art::after { border-radius: 10px; }
+}
