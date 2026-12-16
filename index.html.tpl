@@ -26,7 +26,7 @@
     <main>
       <div class="portfolio-masthead">
         <h1 id="page-title">Alexander Haundia.</h1>
-        <p class="eyebrow">PHOTOGRAPHER · VISUAL STORIES</p>
+        <p class="eyebrow">CONCEPTUAL PHOTOGRAPHER</p>
       </div>
 
       <section class="portfolio-section" id="portfolio" aria-labelledby="portfolio-title">
